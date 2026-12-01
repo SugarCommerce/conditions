@@ -386,10 +386,14 @@ if ( ! function_exists( 'wp_normalize_path' ) ) {
 	}
 }
 
+// As WordPress 7.2 has it, a whole number included.
 if ( ! function_exists( 'wp_parse_list' ) ) {
 	function wp_parse_list( $input_list ) {
-		if ( ! is_array( $input_list ) ) {
-			return preg_split( '/[\s,]+/', $input_list, -1, PREG_SPLIT_NO_EMPTY );
+		if ( is_int( $input_list ) ) {
+			$input_list = array( (string) $input_list );
+		} elseif ( ! is_array( $input_list ) ) {
+			$parsed_list = preg_split( '/[\s,]+/', $input_list, -1, PREG_SPLIT_NO_EMPTY );
+			return is_array( $parsed_list ) ? $parsed_list : array();
 		}
 
 		// Validate all entries of the list are scalar.
@@ -633,8 +637,9 @@ if ( ! function_exists( 'get_users' ) ) {
 }
 
 if ( ! function_exists( 'wp_parse_id_list' ) ) {
+	// As core's: keys kept, so array_unique() can leave gaps.
 	function wp_parse_id_list( $input_list ) {
-		return array_values( array_unique( array_map( 'absint', wp_parse_list( $input_list ) ) ) );
+		return array_unique( array_map( 'absint', wp_parse_list( $input_list ) ) );
 	}
 }
 

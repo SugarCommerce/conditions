@@ -77,6 +77,66 @@ final class CoreTest extends TestCase {
 	}
 
 	/**
+	 * The trashed ids are read as core reads a list of ids, and as the
+	 * field engine's Value::ids() does: each a positive id, each once.
+	 *
+	 * @param mixed      $ids    What `ids` carried.
+	 * @param array<int> $expect The ids the notice is about.
+	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider( 'idsProvider' )]
+	public function test_the_trashed_ids_are_read_the_way_core_reads_them( mixed $ids, array $expect ): void {
+		$post_type = new PostType(
+			'fee_rule',
+			[
+				'labels' => [
+					'singular' => 'Fee Rule',
+					'plural'   => 'Fee Rules',
+				],
+			]
+		);
+
+		$_GET = [
+			'fee_rule_trashed' => '1',
+			'ids'              => $ids,
+		];
+
+		ob_start();
+		$post_type->display_trash_notice();
+		$html = (string) ob_get_clean();
+
+		if ( [] === $expect ) {
+			$this->assertSame( '', $html, 'No ids, no notice.' );
+		} elseif ( 1 === count( $expect ) ) {
+			$this->assertStringContainsString( '1 fee rule moved to the Trash. <a href="https://shop.example/wp-admin/post.php?action=untrash&amp;post=' . $expect[0] . '&amp;', $html );
+		} else {
+			$this->assertStringContainsString( count( $expect ) . ' fee rules moved to the Trash.', $html );
+		}
+	}
+
+	/**
+	 * The one rule for a list of ids, the same table as fields' ValueTest
+	 * but for its object: a query string holds only text and lists.
+	 *
+	 * @return array<string, array{0: mixed, 1: array<int>}>
+	 */
+	public static function idsProvider(): array {
+		return [
+			'a list'                   => [ [ 1, 2, 3 ], [ 1, 2, 3 ] ],
+			'a list of strings'        => [ [ '1', '2', '3' ], [ 1, 2, 3 ] ],
+			'commas'                   => [ '1,2,3', [ 1, 2, 3 ] ],
+			'commas and spaces'        => [ '1, 2 3', [ 1, 2, 3 ] ],
+			'one number'               => [ 7, [ 7 ] ],
+			'each once'                => [ '3,3,4,3', [ 3, 4 ] ],
+			'no zero'                  => [ [ 0, 4, '' ], [ 4 ] ],
+			'a minus is dropped'       => [ '-5', [ 5 ] ],
+			'not a number'             => [ 'abc', [] ],
+			'non-scalars in a list'    => [ [ [ 1 ], 2, new \stdClass() ], [ 2 ] ],
+			'empty'                    => [ '', [] ],
+			'null'                     => [ null, [] ],
+		];
+	}
+
+	/**
 	 * Whether this is a REST request is core's answer, unless the arguments
 	 * say.
 	 */

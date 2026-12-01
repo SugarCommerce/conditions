@@ -368,9 +368,11 @@ final class PostType {
 			return;
 		}
 
-		$ids = isset( $_GET['ids'] )
-			? array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_GET['ids'] ) ) ) )
-			: [];
+		// Read as core reads a list of ids, wp_parse_id_list(), and as the
+		// field engine's Value::ids() reads one: each a positive id, each
+		// once. A bare `ids=` was [ 0 ] before, a notice for one item and an
+		// undo link to post 0.
+		$ids = isset( $_GET['ids'] ) ? array_values( array_filter( wp_parse_id_list( wp_unslash( $_GET['ids'] ) ) ) ) : [];
 
 		if ( empty( $ids ) ) {
 			return;
