@@ -19,9 +19,9 @@ use SugarCommerce\Conditions\Registry;
 use WP_Post;
 
 /**
- * Class MetaBox
- *
  * Manages meta box registration for condition sets.
+ *
+ * @since 1.0.0
  */
 final class MetaBox {
 
@@ -40,10 +40,12 @@ final class MetaBox {
 	private array $config;
 
 	/**
-	 * Constructor.
+	 * Make the rules meta box for one condition set.
 	 *
 	 * @param string $set_id The condition set ID.
 	 * @param array  $config The condition set configuration.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( string $set_id, array $config ) {
 		$this->set_id = $set_id;
@@ -54,6 +56,7 @@ final class MetaBox {
 	 * Register the meta box.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register(): void {
 		add_action( 'add_meta_boxes', [ $this, 'add_meta_box' ] );
@@ -67,6 +70,7 @@ final class MetaBox {
 	 * Add the meta box.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function add_meta_box(): void {
 		$title = $this->config['metabox_title'] ?? __( 'Conditions', 'sugarcommerce' );
@@ -95,6 +99,7 @@ final class MetaBox {
 	 * Register post meta for conditions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_meta(): void {
 		register_post_meta( $this->set_id, Registry::META_KEY, [
@@ -116,6 +121,7 @@ final class MetaBox {
 	 * @param WP_Post $post    Post object.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function save_meta( int $post_id, WP_Post $post ): void {
 		// Check if this is our CPT

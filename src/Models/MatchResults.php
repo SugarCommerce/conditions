@@ -21,9 +21,9 @@ use IteratorAggregate;
 use Traversable;
 
 /**
- * Class MatchResults
- *
  * Collection of MatchResult objects.
+ *
+ * @since 1.0.0
  */
 final readonly class MatchResults implements Countable, IteratorAggregate {
 
@@ -35,9 +35,11 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	private array $results;
 
 	/**
-	 * Constructor.
+	 * Hold the matches, as a list whatever keys they came with.
 	 *
 	 * @param MatchResult[] $results Array of match results.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $results = [] ) {
 		// A list, whatever it was given. filter() hands back array_filter()'s
@@ -51,6 +53,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Check if any matches were found.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function has_matches(): bool {
 		return ! empty( $this->results );
@@ -60,6 +63,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get the count of matches.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function count(): int {
@@ -70,6 +74,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get all match results.
 	 *
 	 * @return MatchResult[]
+	 * @since 1.0.0
 	 */
 	public function get_all(): array {
 		return $this->results;
@@ -79,6 +84,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get the first match result.
 	 *
 	 * @return MatchResult|null
+	 * @since 1.0.0
 	 */
 	public function get_first(): ?MatchResult {
 		return $this->results[0] ?? null;
@@ -88,6 +94,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get the last match result.
 	 *
 	 * @return MatchResult|null
+	 * @since 1.0.0
 	 */
 	public function get_last(): ?MatchResult {
 		if ( empty( $this->results ) ) {
@@ -101,6 +108,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get all matched rule IDs.
 	 *
 	 * @return int[]
+	 * @since 1.0.0
 	 */
 	public function get_rule_ids(): array {
 		return array_filter(
@@ -115,6 +123,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get all matched rule titles.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function get_rule_titles(): array {
 		return array_filter(
@@ -129,6 +138,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get all matched rule posts.
 	 *
 	 * @return \WP_Post[]
+	 * @since 1.0.0
 	 */
 	public function get_rules(): array {
 		return array_filter(
@@ -143,6 +153,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Get iterator for foreach.
 	 *
 	 * @return Traversable
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function getIterator(): Traversable {
@@ -153,6 +164,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * Check if collection is empty.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_empty(): bool {
 		return empty( $this->results );
@@ -164,6 +176,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * @param callable $callback Filter callback.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function filter( callable $callback ): self {
 		return new self( array_filter( $this->results, $callback ) );
@@ -175,6 +188,7 @@ final readonly class MatchResults implements Countable, IteratorAggregate {
 	 * @param callable $callback Map callback.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function map( callable $callback ): array {
 		return array_map( $callback, $this->results );

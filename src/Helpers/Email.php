@@ -19,9 +19,9 @@ namespace SugarCommerce\Conditions\Helpers;
 use SugarCommerce\Conditions\Conditions;
 
 /**
- * Class Email
- *
  * Utilities for email-pattern conditions.
+ *
+ * @since 1.0.0
  */
 final class Email {
 
@@ -146,6 +146,7 @@ final class Email {
 	 *
 	 * @return array{email: string, local: string, domain: string, tld: string}|null
 	 *         Lower-cased parts, or null when it is not an address.
+	 * @since 1.0.0
 	 */
 	public static function parse( string $email ): ?array {
 		$email = strtolower( trim( $email ) );
@@ -172,6 +173,7 @@ final class Email {
 	 * @param string $email The value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_valid( string $email ): bool {
 		return function_exists( 'is_email' )
@@ -193,6 +195,7 @@ final class Email {
 	 * @param array  $patterns The patterns.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function matches_any( string $email, array $patterns ): bool {
 		$parsed = self::parse( $email );
@@ -217,6 +220,7 @@ final class Email {
 	 * @param string $pattern A lower-cased pattern.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function matches( array $parsed, string $pattern ): bool {
 		if ( '' === $pattern ) {
@@ -240,6 +244,7 @@ final class Email {
 	 * @param mixed $value A pattern as typed.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function sanitize_pattern( mixed $value ): string {
 		if ( ! is_scalar( $value ) ) {
@@ -273,6 +278,7 @@ final class Email {
 	 * @param string $domain The value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function is_domain( string $domain ): bool {
 		if ( ! str_contains( $domain, '.' ) ) {
@@ -296,6 +302,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	private static function from( array $args ): ?array {
 		return is_scalar( $args['email'] ?? null ) ? self::parse( (string) $args['email'] ) : null;
@@ -305,6 +312,7 @@ final class Email {
 	 * The free webmail domains, filterable: `{prefix}_conditions_freemail_domains`.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function freemail_domains(): array {
 		$domains = self::FREEMAIL;
@@ -323,6 +331,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_freemail( array $args ): bool {
 		$email = self::from( $args );
@@ -337,6 +346,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_domain( array $args ): string {
 		return self::from( $args )['domain'] ?? '';
@@ -348,6 +358,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_tld( array $args ): string {
 		return self::from( $args )['tld'] ?? '';
@@ -361,6 +372,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_local_length( array $args ): int {
 		return strlen( self::from( $args )['local'] ?? '' );
@@ -372,6 +384,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function has_plus_alias( array $args ): bool {
 		return str_contains( self::from( $args )['local'] ?? '', '+' );
@@ -385,6 +398,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return float
+	 * @since 1.0.0
 	 */
 	public static function get_local_digit_density( array $args ): float {
 		$local = self::from( $args )['local'] ?? '';
@@ -417,6 +431,7 @@ final class Email {
 	 * @param array $args Condition args.
 	 *
 	 * @return int 0-100 score; 0 for no address.
+	 * @since 1.0.0
 	 */
 	public static function get_local_suspicion_score( array $args ): int {
 		$local = self::from( $args )['local'] ?? '';

@@ -18,9 +18,9 @@ use SugarCommerce\Conditions\Options\Periods;
 use SugarCommerce\Conditions\Operators;
 
 /**
- * Class DateTime
- *
  * Provides date and time related conditions.
+ *
+ * @since 1.0.0
  */
 final class DateTime {
 
@@ -28,6 +28,7 @@ final class DateTime {
 	 * Get all datetime conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		return [

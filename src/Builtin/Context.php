@@ -17,9 +17,9 @@ use SugarCommerce\Conditions\Helpers\Context as ContextHelper;
 use SugarCommerce\Conditions\Options\WordPress;
 
 /**
- * Class Context
- *
  * Provides WordPress context related conditions.
+ *
+ * @since 1.0.0
  */
 final class Context {
 
@@ -27,6 +27,7 @@ final class Context {
 	 * Get all context conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		return array_merge(
@@ -41,6 +42,7 @@ final class Context {
 	 * Get page context conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_page_conditions(): array {
 		return [
@@ -131,6 +133,7 @@ final class Context {
 	 * Get archive context conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_archive_conditions(): array {
 		return [
@@ -221,6 +224,7 @@ final class Context {
 	 * Get request type conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_request_conditions(): array {
 		return [
@@ -303,6 +307,7 @@ final class Context {
 	 * Get environment conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_environment_conditions(): array {
 		return [

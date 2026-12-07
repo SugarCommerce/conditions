@@ -18,9 +18,9 @@ namespace SugarCommerce\Conditions\Models;
 use WP_Post;
 
 /**
- * Class MatchResult
- *
  * Contains the result of matching conditions.
+ *
+ * @since 1.0.0
  */
 final readonly class MatchResult {
 
@@ -30,6 +30,8 @@ final readonly class MatchResult {
 	 * @param bool         $matched Whether a match was found.
 	 * @param WP_Post|null $rule    The matched rule post.
 	 * @param array|null   $group   The matched condition group.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private bool $matched,
@@ -42,6 +44,7 @@ final readonly class MatchResult {
 	 * Check if conditions matched.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function matched(): bool {
 		return $this->matched;
@@ -51,6 +54,7 @@ final readonly class MatchResult {
 	 * Get the matched rule post.
 	 *
 	 * @return WP_Post|null
+	 * @since 1.0.0
 	 */
 	public function get_rule(): ?WP_Post {
 		return $this->rule;
@@ -60,6 +64,7 @@ final readonly class MatchResult {
 	 * Get the matched rule ID.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function get_rule_id(): ?int {
 		return $this->rule?->ID;
@@ -69,6 +74,7 @@ final readonly class MatchResult {
 	 * Get the matched rule title.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_rule_title(): ?string {
 		return $this->rule?->post_title;
@@ -78,6 +84,7 @@ final readonly class MatchResult {
 	 * Get the matched condition group.
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_matched_group(): ?array {
 		return $this->group;
@@ -90,6 +97,7 @@ final readonly class MatchResult {
 	 * @param bool   $single Whether to return a single value.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	public function get_rule_meta( string $key, bool $single = true ): mixed {
 		if ( ! $this->rule ) {

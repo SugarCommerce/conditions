@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Registry;
 use WP_REST_Request;
 
 /**
- * Class Routes
- *
  * Registers the routes under this copy's namespace (see Conditions::use_prefix()).
+ *
+ * @since 1.0.0
  */
 final class Routes {
 
@@ -30,6 +30,7 @@ final class Routes {
 	 * Register REST API routes.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register(): void {
 		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
@@ -39,6 +40,7 @@ final class Routes {
 	 * Register all REST routes.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_routes(): void {
 		$this->register_posts_route();
@@ -51,6 +53,7 @@ final class Routes {
 	 * Register posts endpoint.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_posts_route(): void {
 		register_rest_route( Conditions::rest_namespace(), '/posts', [
@@ -79,6 +82,7 @@ final class Routes {
 	 * Register terms endpoint.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_terms_route(): void {
 		register_rest_route( Conditions::rest_namespace(), '/terms', [
@@ -107,6 +111,7 @@ final class Routes {
 	 * Register users endpoint.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_users_route(): void {
 		register_rest_route( Conditions::rest_namespace(), '/users', [
@@ -134,6 +139,7 @@ final class Routes {
 	 * Register custom AJAX endpoint for type => 'ajax' conditions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_ajax_route(): void {
 		register_rest_route( Conditions::rest_namespace(), '/ajax', [
@@ -177,6 +183,7 @@ final class Routes {
 	 * @param WP_REST_Request|null $request The request.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function permission_check( ?WP_REST_Request $request = null ): bool {
 		$set_id = $request ? (string) $request->get_param( 'set_id' ) : '';
@@ -203,6 +210,7 @@ final class Routes {
 	 * Get the REST namespace.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_namespace(): string {
 		return Conditions::rest_namespace();

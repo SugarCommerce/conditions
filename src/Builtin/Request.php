@@ -20,13 +20,13 @@ use SugarCommerce\Conditions\Operators;
 use SugarCommerce\Conditions\Options\Request as RequestOptions;
 
 /**
- * Class Request
- *
  * Provides request/environment related conditions.
  *
  * What a browser is, which bot is asking and where a visit came from need
  * tables of user agents and referrers this library does not carry; the
  * README shows them registered from sugarcommerce/network.
+ *
+ * @since 1.0.0
  */
 final class Request {
 
@@ -34,6 +34,7 @@ final class Request {
 	 * Get all request conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$group = __( 'Request', 'sugarcommerce' );

@@ -26,9 +26,9 @@ use SugarCommerce\Conditions\Operators;
 use SugarCommerce\Conditions\Options\Periods;
 
 /**
- * Class Payment
- *
  * Provides card-fingerprint velocity and gateway-risk conditions.
+ *
+ * @since 1.0.0
  */
 final class Payment {
 
@@ -36,6 +36,7 @@ final class Payment {
 	 * Get all payment conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$group = __( 'Payment', 'sugarcommerce' );
@@ -227,6 +228,7 @@ final class Payment {
 	 * PayPal seller_protection.status values.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_paypal_seller_protection_levels(): array {
 		return [
@@ -249,6 +251,7 @@ final class Payment {
 	 * Card funding type options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_funding_types(): array {
 		return [
@@ -275,6 +278,7 @@ final class Payment {
 	 * Common card brand options (Stripe-style identifiers).
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_card_brands(): array {
 		return [
@@ -317,6 +321,7 @@ final class Payment {
 	 * Stripe Radar risk level options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_stripe_risk_levels(): array {
 		return [
@@ -348,6 +353,7 @@ final class Payment {
 	 * proper casing while the underlying value matches the API.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_square_risk_levels(): array {
 		return [
@@ -378,6 +384,7 @@ final class Payment {
 	 * matching CVV trio.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function get_square_avs_cvv_options(): array {
 		return [

@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Helpers;
 
 /**
- * Class DateTime
- *
  * Date and time calculation utilities for conditions.
+ *
+ * @since 1.0.0
  */
 final class DateTime {
 
@@ -30,6 +30,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string Y-m-d formatted date.
+	 * @since 1.0.0
 	 */
 	public static function get_current_date( array $args = [] ): string {
 		return (string) ( $args['current_date'] ?? current_time( 'Y-m-d' ) );
@@ -41,6 +42,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string H:i formatted time.
+	 * @since 1.0.0
 	 */
 	public static function get_current_time( array $args = [] ): string {
 		return (string) ( $args['current_time'] ?? current_time( 'H:i' ) );
@@ -52,6 +54,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_current_year( array $args = [] ): int {
 		return (int) ( $args['current_year'] ?? current_time( 'Y' ) );
@@ -63,6 +66,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_current_month( array $args = [] ): int {
 		return (int) ( $args['current_month'] ?? current_time( 'n' ) );
@@ -74,6 +78,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_current_quarter( array $args = [] ): int {
 		return (int) ( $args['quarter'] ?? ceil( (int) current_time( 'n' ) / 3 ) );
@@ -85,6 +90,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_current_week( array $args = [] ): int {
 		return (int) ( $args['week_of_year'] ?? current_time( 'W' ) );
@@ -96,6 +102,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_day_of_month( array $args = [] ): int {
 		return (int) ( $args['day_of_month'] ?? current_time( 'j' ) );
@@ -107,6 +114,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_day_of_week( array $args = [] ): int {
 		return (int) ( $args['day_of_week'] ?? current_time( 'N' ) );
@@ -118,6 +126,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_day_of_year( array $args = [] ): int {
 		return (int) ( $args['day_of_year'] ?? (int) current_time( 'z' ) + 1 );
@@ -129,6 +138,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string One of: early_morning, morning, afternoon, evening, night, late_night
+	 * @since 1.0.0
 	 */
 	public static function get_time_of_day( array $args = [] ): string {
 		if ( isset( $args['time_of_day'] ) ) {
@@ -155,6 +165,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_weekend( array $args = [] ): bool {
 		return (bool) ( $args['is_weekend'] ?? (int) current_time( 'N' ) >= 6 );
@@ -166,6 +177,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_weekday( array $args = [] ): bool {
 		return (bool) ( $args['is_weekday'] ?? (int) current_time( 'N' ) <= 5 );
@@ -177,6 +189,7 @@ final class DateTime {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_business_hours( array $args = [] ): bool {
 		if ( isset( $args['is_business_hours'] ) ) {
@@ -197,6 +210,7 @@ final class DateTime {
 	 * @param string $unit The time unit.
 	 *
 	 * @return int Seconds in the unit.
+	 * @since 1.0.0
 	 */
 	public static function get_multiplier( string $unit ): int {
 		return match ( $unit ) {
@@ -216,6 +230,7 @@ final class DateTime {
 	 * @param int    $amount The number of units.
 	 *
 	 * @return int Number of seconds.
+	 * @since 1.0.0
 	 */
 	public static function to_seconds( string $unit, int $amount ): int {
 		return absint( $amount ) * self::get_multiplier( $unit );
@@ -228,6 +243,7 @@ final class DateTime {
 	 * @param string $unit    The target unit.
 	 *
 	 * @return int The value in the specified unit (floored).
+	 * @since 1.0.0
 	 */
 	public static function from_seconds( int $seconds, string $unit ): int {
 		return (int) floor( $seconds / self::get_multiplier( $unit ) );
@@ -246,6 +262,7 @@ final class DateTime {
 	 * @param string $unit        The unit to return.
 	 *
 	 * @return int The age in the specified unit, or 0 if invalid date.
+	 * @since 1.0.0
 	 */
 	public static function get_age( string $date_string, string $unit = 'day' ): int {
 		if ( empty( $date_string ) ) {
@@ -268,6 +285,7 @@ final class DateTime {
 	 * @param string $unit      The unit to return.
 	 *
 	 * @return int The age in the specified unit.
+	 * @since 1.0.0
 	 */
 	public static function get_age_from_timestamp( int $timestamp, string $unit = 'day' ): int {
 		// time(), not current_time( 'timestamp' ). The latter is the site's
@@ -292,6 +310,7 @@ final class DateTime {
 	 * @param int    $amount The number of units.
 	 *
 	 * @return array{start: string, end: string} MySQL formatted dates.
+	 * @since 1.0.0
 	 */
 	public static function get_date_range( string $unit, int $amount ): array {
 		$seconds = self::to_seconds( $unit, $amount );

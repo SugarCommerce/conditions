@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Options;
 
 /**
- * Class WordPress
- *
  * WordPress-specific option arrays for select condition fields.
+ *
+ * @since 1.0.0
  */
 final class WordPress {
 
@@ -28,6 +28,7 @@ final class WordPress {
 	 * Get environment type options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_environment_types(): array {
 		return [
@@ -56,6 +57,7 @@ final class WordPress {
 	 * Get role options for select field.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_roles(): array {
 		$roles   = wp_roles()->get_names();
@@ -77,6 +79,7 @@ final class WordPress {
 	 * Returns all unique capabilities across all roles.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_capabilities(): array {
 		global $wp_roles;
@@ -116,6 +119,7 @@ final class WordPress {
 	 * @param string $capability The capability name.
 	 *
 	 * @return string Formatted label.
+	 * @since 1.0.0
 	 */
 	private static function format_capability_label( string $capability ): string {
 		$label = str_replace( '_', ' ', $capability );
@@ -129,6 +133,7 @@ final class WordPress {
 	 * Get post status options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_post_statuses(): array {
 		$statuses = get_post_stati( [ 'show_in_admin_status_list' => true ], 'objects' );
@@ -150,6 +155,7 @@ final class WordPress {
 	 * @param array $args Optional arguments for get_post_types().
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_post_types( array $args = [ 'public' => true ] ): array {
 		$types   = get_post_types( $args, 'objects' );
@@ -169,6 +175,7 @@ final class WordPress {
 	 * Get post format options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_post_formats(): array {
 		$formats = get_post_format_strings();
@@ -190,6 +197,7 @@ final class WordPress {
 	 * @param string $post_type The post type to get templates for.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_page_templates( string $post_type = 'page' ): array {
 		$templates = get_page_templates( null, $post_type );
@@ -214,6 +222,7 @@ final class WordPress {
 	 * Get comment status options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_comment_statuses(): array {
 		return [
@@ -236,6 +245,7 @@ final class WordPress {
 	 * @param array $args Optional. Arguments to pass to get_taxonomies().
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_taxonomies( array $args = [ 'public' => true ] ): array {
 		$taxonomies = get_taxonomies( $args, 'objects' );
@@ -257,6 +267,7 @@ final class WordPress {
 	 * Get registered image sizes as options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_image_sizes(): array {
 		$sizes   = get_intermediate_image_sizes();
@@ -283,6 +294,7 @@ final class WordPress {
 	 * Get registered nav menus as options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_nav_menus(): array {
 		$menus   = wp_get_nav_menus();
@@ -302,6 +314,7 @@ final class WordPress {
 	 * Get registered menu locations as options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_menu_locations(): array {
 		$locations = get_registered_nav_menus();
@@ -321,6 +334,7 @@ final class WordPress {
 	 * Get registered sidebars/widget areas as options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_sidebars(): array {
 		global $wp_registered_sidebars;

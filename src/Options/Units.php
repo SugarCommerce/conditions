@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Options;
 
 /**
- * Class Units
- *
  * Standardized unit definitions for number_unit condition fields.
+ *
+ * @since 1.0.0
  */
 final class Units {
 
@@ -28,6 +28,7 @@ final class Units {
 	 * Get weight units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_weight(): array {
 		return [
@@ -54,6 +55,7 @@ final class Units {
 	 * Get length/dimension units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_length(): array {
 		return [
@@ -84,6 +86,7 @@ final class Units {
 	 * Get distance units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_distance(): array {
 		return [
@@ -106,6 +109,7 @@ final class Units {
 	 * Get volume units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_volume(): array {
 		return [
@@ -132,6 +136,7 @@ final class Units {
 	 * Get temperature units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_temperature(): array {
 		return [
@@ -152,6 +157,7 @@ final class Units {
 	 * Get data storage units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_data(): array {
 		return [
@@ -180,6 +186,7 @@ final class Units {
 	 * Get quantity/count units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_quantity(): array {
 		return [
@@ -204,6 +211,7 @@ final class Units {
 	 * Get currency units (common).
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_currency(): array {
 		return [

@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Helpers;
 
 /**
- * Class Parse
- *
  * Utilities for parsing condition arguments.
+ *
+ * @since 1.0.0
  */
 final class Parse {
 
@@ -33,6 +33,7 @@ final class Parse {
 	 * @param int    $default_number Default number if not specified.
 	 *
 	 * @return array{unit: string, number: int}
+	 * @since 1.0.0
 	 */
 	public static function number_unit( array $args, string $default_unit = 'day', int $default_number = 1 ): array {
 		return [
@@ -48,6 +49,7 @@ final class Parse {
 	 * @param string $default_unit Default unit if not specified.
 	 *
 	 * @return array{unit: string, text: string}
+	 * @since 1.0.0
 	 */
 	public static function text_unit( array $args, string $default_unit = '' ): array {
 		return [
@@ -65,6 +67,7 @@ final class Parse {
 	 * @param string $default_key Default key if not in expected format.
 	 *
 	 * @return array{key: string, value: string}
+	 * @since 1.0.0
 	 */
 	public static function meta( string $input, string $default_key = '' ): array {
 		// Check for key:value format
@@ -91,6 +94,7 @@ final class Parse {
 	 * @param string $type  Expected type ('text' or 'number').
 	 *
 	 * @return array{key: string, value: mixed}
+	 * @since 1.0.0
 	 */
 	public static function meta_typed( string $input, string $type = 'text' ): array {
 		$parsed = self::meta( $input );

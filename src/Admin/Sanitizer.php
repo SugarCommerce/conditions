@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Admin;
 
 /**
- * Class Sanitizer
- *
  * Handles sanitization of condition data.
+ *
+ * @since 1.0.0
  */
 final class Sanitizer {
 
@@ -36,6 +36,7 @@ final class Sanitizer {
 	 * @param array       $condition_configs Optional condition configurations for type-aware sanitization.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public static function sanitize_conditions( mixed $conditions, array $condition_configs = [] ): array {
 		if ( ! is_array( $conditions ) ) {
@@ -70,6 +71,7 @@ final class Sanitizer {
 	 * @param array  $group    The group data.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function sanitize_group( string $group_id, array $group ): array {
 		$sanitized = [
@@ -132,6 +134,7 @@ final class Sanitizer {
 	 * @param array $rule The sanitized rule.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function get_rule_signature( array $rule ): string {
 		$condition = $rule['condition'] ?? '';
@@ -150,6 +153,7 @@ final class Sanitizer {
 	 * @param mixed $value The value to normalize.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function normalize_value_for_signature( mixed $value ): string {
 		if ( is_null( $value ) ) {
@@ -187,6 +191,7 @@ final class Sanitizer {
 	 * @param array  $rule    The rule data.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function sanitize_rule( string $rule_id, array $rule ): array {
 		$raw = $rule['condition'] ?? '';
@@ -226,6 +231,7 @@ final class Sanitizer {
 	 * @param mixed $value The pattern as submitted.
 	 *
 	 * @return string The pattern, or '' if it is not one.
+	 * @since 1.0.0
 	 */
 	private static function sanitize_pattern( mixed $value ): string {
 		if ( ! is_scalar( $value ) ) {
@@ -253,6 +259,7 @@ final class Sanitizer {
 	 * @param array $config   The condition configuration.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function sanitize_operator( mixed $operator, array $config = [] ): string {
 		if ( ! is_string( $operator ) ) {

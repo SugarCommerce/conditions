@@ -22,9 +22,9 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Class Posts
- *
  * REST endpoint for searching posts.
+ *
+ * @since 1.0.0
  */
 final class Posts {
 
@@ -34,6 +34,7 @@ final class Posts {
 	 * @param WP_REST_Request $request The request object.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function search( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$post_type = $request->get_param( 'post_type' );

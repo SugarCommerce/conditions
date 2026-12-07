@@ -18,9 +18,9 @@ namespace SugarCommerce\Conditions\Helpers;
 use WP_User;
 
 /**
- * Class User
- *
  * Utilities for retrieving user data in conditions.
+ *
+ * @since 1.0.0
  */
 final class User {
 
@@ -30,6 +30,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return WP_User|null
+	 * @since 1.0.0
 	 */
 	public static function get( array $args ): ?WP_User {
 		$user_id = $args['user_id'] ?? get_current_user_id();
@@ -49,6 +50,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The user ID, or 0 if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_id( array $args ): int {
 		$user = self::get( $args );
@@ -62,6 +64,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return array<string> Array of role slugs.
+	 * @since 1.0.0
 	 */
 	public static function get_roles( array $args ): array {
 		$user = self::get( $args );
@@ -75,6 +78,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The user's email, or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_email( array $args ): string {
 		$user = self::get( $args );
@@ -88,6 +92,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The username, or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_username( array $args ): string {
 		$user = self::get( $args );
@@ -101,6 +106,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The age in the specified unit, or 0 if user not found.
+	 * @since 1.0.0
 	 */
 	public static function get_age( array $args ): int {
 		$user = self::get( $args );
@@ -127,6 +133,7 @@ final class User {
 	 * @param mixed $asked The capabilities the rule asks about, if any.
 	 *
 	 * @return array<string> Array of capability names.
+	 * @since 1.0.0
 	 */
 	public static function get_capabilities( array $args, mixed $asked = null ): array {
 		$user = self::get( $args );
@@ -153,6 +160,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The user's locale, or site locale if not set.
+	 * @since 1.0.0
 	 */
 	public static function get_locale( array $args ): string {
 		$user = self::get( $args );
@@ -173,6 +181,7 @@ final class User {
 	 * @param string $post_type The post type to count.
 	 *
 	 * @return int The post count.
+	 * @since 1.0.0
 	 */
 	public static function get_post_count( array $args, string $post_type = 'post' ): int {
 		$user = self::get( $args );
@@ -190,6 +199,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The comment count.
+	 * @since 1.0.0
 	 */
 	public static function get_comment_count( array $args ): int {
 		$user = self::get( $args );
@@ -212,6 +222,7 @@ final class User {
 	 * @param string|null $user_value The user value in format "meta_key:value".
 	 *
 	 * @return string The meta value or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_meta_text( array $args, ?string $user_value ): string {
 		$user = self::get( $args );
@@ -232,6 +243,7 @@ final class User {
 	 * @param string|null $user_value The user value in format "meta_key:value".
 	 *
 	 * @return float The meta value or 0 if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_meta_number( array $args, ?string $user_value ): float {
 		$user = self::get( $args );
@@ -251,6 +263,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_display_name( array $args ): string {
 		$user = self::get( $args );
@@ -268,6 +281,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_first_name( array $args ): string {
 		$user = self::get( $args );
@@ -281,6 +295,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_last_name( array $args ): string {
 		$user = self::get( $args );
@@ -294,6 +309,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_nicename( array $args ): string {
 		$user = self::get( $args );
@@ -307,6 +323,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_website( array $args ): string {
 		$user = self::get( $args );
@@ -323,6 +340,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_super_admin( array $args ): bool {
 		$id = self::get_id( $args );
@@ -336,6 +354,7 @@ final class User {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string Date in Y-m-d format.
+	 * @since 1.0.0
 	 */
 	public static function get_date_registered( array $args ): string {
 		$user = self::get( $args );

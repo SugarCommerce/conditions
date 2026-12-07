@@ -16,6 +16,12 @@ import {
 import { on } from '../../assets/js/lib/dom';
 import { tick, withoutJQuery, withSelect2 } from './support/page';
 
+/**
+ * Put one select on the page.
+ *
+ * @param {string} markup Its options.
+ * @return {HTMLSelectElement} The select.
+ */
 const select = ( markup = '<option value="a">A</option>' ) => {
 	document.body.innerHTML = `<div id="root"><select>${ markup }</select></div>`;
 

@@ -16,12 +16,12 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions;
 
 /**
- * Class Builtin
- *
  * Every condition here needs WordPress and nothing else. Conditions about a
  * particular shop -- EDD's carts, WooCommerce's orders -- or a paid lookup
  * service are not built in: they are a configuration array or a Condition
  * class the plugin that knows about them registers (see the README).
+ *
+ * @since 1.0.0
  */
 final class Builtin {
 
@@ -48,6 +48,7 @@ final class Builtin {
 	 * @param string $name The condition id, e.g. `user_role`.
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public static function get( string $name ): ?array {
 		return self::get_all()[ $name ] ?? null;
@@ -57,6 +58,7 @@ final class Builtin {
 	 * Every built-in condition, by id.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$all = [];

@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Helpers\Email;
 use SugarCommerce\Network\Range;
 
 /**
- * Class TypeSanitizer
- *
  * Provides type-aware sanitization for condition values.
+ *
+ * @since 1.0.0
  */
 final class TypeSanitizer {
 
@@ -37,6 +37,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration.
 	 *
 	 * @return mixed The sanitized value.
+	 * @since 1.0.0
 	 */
 	public static function sanitize( mixed $value, array $config = [] ): mixed {
 		// Custom callback takes priority
@@ -72,6 +73,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize.
 	 *
 	 * @return string The sanitized text.
+	 * @since 1.0.0
 	 */
 	public static function text( mixed $value ): string {
 		// An array cast to string is the word "Array" and a warning, which is
@@ -93,6 +95,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration with optional min, max, step.
 	 *
 	 * @return float|int|string The sanitized number, or empty string if no value.
+	 * @since 1.0.0
 	 */
 	public static function number( mixed $value, array $config = [] ): float|int|string {
 		// Allow empty values (rule will be skipped by is_empty check)
@@ -140,6 +143,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration with optional units array.
 	 *
 	 * @return array{number: float|int|string, unit: string} The sanitized number_unit value.
+	 * @since 1.0.0
 	 */
 	public static function number_unit( mixed $value, array $config = [] ): array {
 		if ( ! is_array( $value ) ) {
@@ -178,6 +182,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration with optional units array.
 	 *
 	 * @return array{text: string, unit: string} The sanitized text_unit value.
+	 * @since 1.0.0
 	 */
 	public static function text_unit( mixed $value, array $config = [] ): array {
 		if ( ! is_array( $value ) ) {
@@ -213,6 +218,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize.
 	 *
 	 * @return string The sanitized date in Y-m-d format, or empty string if invalid.
+	 * @since 1.0.0
 	 */
 	public static function date( mixed $value ): string {
 		$value = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
@@ -241,6 +247,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize.
 	 *
 	 * @return string The sanitized time, or empty string if invalid.
+	 * @since 1.0.0
 	 */
 	public static function time( mixed $value ): string {
 		$value = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
@@ -269,6 +276,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize (string or array).
 	 *
 	 * @return array<string>|string The sanitized IP pattern(s).
+	 * @since 1.0.0
 	 */
 	public static function ip( mixed $value ): array|string {
 		// Handle arrays (multiple patterns from tags input)
@@ -290,6 +298,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize.
 	 *
 	 * @return string The sanitized IP pattern, or empty string if invalid.
+	 * @since 1.0.0
 	 */
 	private static function sanitize_ip_pattern( mixed $value ): string {
 		if ( ! is_scalar( $value ) ) {
@@ -314,6 +323,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize (string or array).
 	 *
 	 * @return array<string> The sanitized email patterns as an array.
+	 * @since 1.0.0
 	 */
 	public static function email( mixed $value ): array {
 		// Handle arrays (multiple patterns)
@@ -337,6 +347,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize.
 	 *
 	 * @return string The sanitized pattern, or empty string if invalid.
+	 * @since 1.0.0
 	 */
 	private static function sanitize_email_pattern( mixed $value ): string {
 		return Email::sanitize_pattern( $value );
@@ -350,6 +361,7 @@ final class TypeSanitizer {
 	 * @param mixed $value The value to sanitize (expected array).
 	 *
 	 * @return array<string> The sanitized tags array.
+	 * @since 1.0.0
 	 */
 	public static function tags( mixed $value ): array {
 		if ( ! is_array( $value ) ) {
@@ -376,6 +388,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration with optional 'multiple' flag.
 	 *
 	 * @return array<string>|string The sanitized selection value(s).
+	 * @since 1.0.0
 	 */
 	public static function selection( mixed $value, array $config = [] ): array|string {
 		$multiple = $config['multiple'] ?? false;
@@ -407,6 +420,7 @@ final class TypeSanitizer {
 	 * @param array $config The condition configuration.
 	 *
 	 * @return array<int, string>
+	 * @since 1.0.0
 	 */
 	private static function unit_values( array $config ): array {
 		$units = $config['units'] ?? [];
@@ -428,6 +442,7 @@ final class TypeSanitizer {
 	 * @param string $type  The condition type.
 	 *
 	 * @return bool True if the value is empty and should be skipped.
+	 * @since 1.0.0
 	 */
 	public static function is_empty( mixed $value, string $type = 'text' ): bool {
 		// Boolean types don't require a value

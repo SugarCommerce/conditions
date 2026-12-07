@@ -23,9 +23,9 @@ use SugarCommerce\Conditions\Rest\Routes;
 use SugarCommerce\Conditions\Traits\Registry\Registration;
 
 /**
- * Class Registry
- *
  * Manages all registered condition sets and conditions.
+ *
+ * @since 1.0.0
  */
 final class Registry {
 
@@ -114,6 +114,7 @@ final class Registry {
 	 * Hooks into WordPress to set up REST endpoints, admin assets, etc.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function init(): void {
 		if ( self::$initialized ) {
@@ -137,6 +138,7 @@ final class Registry {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return array|null Set configuration or null if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_set( string $set_id ): ?array {
 		return self::$sets[ $set_id ] ?? null;
@@ -146,6 +148,7 @@ final class Registry {
 	 * Get all registered condition sets.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_sets(): array {
 		return self::$sets;
@@ -158,6 +161,7 @@ final class Registry {
 	 * @param string $condition_id The condition ID.
 	 *
 	 * @return array|null Condition configuration or null if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_condition( string $set_id, string $condition_id ): ?array {
 		return self::$conditions[ $set_id ][ $condition_id ] ?? null;
@@ -169,6 +173,7 @@ final class Registry {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_conditions( string $set_id ): array {
 		$conditions = self::$conditions[ $set_id ] ?? [];
@@ -194,6 +199,7 @@ final class Registry {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_conditions_raw( string $set_id ): array {
 		return self::$conditions[ $set_id ] ?? [];
@@ -205,6 +211,7 @@ final class Registry {
 	 * @param string $post_type The post type to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_post_type_allowed( string $post_type ): bool {
 		return in_array( $post_type, self::$allowed_post_types, true );
@@ -216,6 +223,7 @@ final class Registry {
 	 * @param string $taxonomy The taxonomy to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_taxonomy_allowed( string $taxonomy ): bool {
 		return in_array( $taxonomy, self::$allowed_taxonomies, true );
@@ -225,6 +233,7 @@ final class Registry {
 	 * The roles the user pickers may search, or none when any may.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function allowed_roles(): array {
 		return array_values( self::$allowed_roles );
@@ -236,6 +245,7 @@ final class Registry {
 	 * @param string $role The role to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_role_allowed( string $role ): bool {
 		// If no roles specified, allow all
@@ -252,6 +262,7 @@ final class Registry {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return PostType|null
+	 * @since 1.0.0
 	 */
 	public static function get_post_type_instance( string $set_id ): ?PostType {
 		return self::$post_types[ $set_id ] ?? null;
@@ -263,6 +274,7 @@ final class Registry {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return MetaBox|null
+	 * @since 1.0.0
 	 */
 	public static function get_meta_box_instance( string $set_id ): ?MetaBox {
 		return self::$meta_boxes[ $set_id ] ?? null;
@@ -272,6 +284,7 @@ final class Registry {
 	 * Get the REST routes instance.
 	 *
 	 * @return Routes|null
+	 * @since 1.0.0
 	 */
 	public static function get_routes_instance(): ?Routes {
 		return self::$routes;
@@ -281,6 +294,7 @@ final class Registry {
 	 * Get the Assets instance.
 	 *
 	 * @return Assets|null
+	 * @since 1.0.0
 	 */
 	public static function get_assets_instance(): ?Assets {
 		return self::$assets;
@@ -290,6 +304,7 @@ final class Registry {
 	 * Check if the library has been initialized.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_initialized(): bool {
 		return self::$initialized;
@@ -299,6 +314,7 @@ final class Registry {
 	 * Reset the registry (primarily for testing).
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function reset(): void {
 		self::$sets               = [];

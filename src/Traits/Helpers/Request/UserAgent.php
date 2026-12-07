@@ -14,6 +14,8 @@ use SugarCommerce\Network\UserAgent as Agents;
 /**
  * What a visitor's user agent says: empty, headless, or an outdated
  * browser.
+ *
+ * @since 1.0.0
  */
 trait UserAgent {
 
@@ -23,6 +25,7 @@ trait UserAgent {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_user_agent( array $args = [] ): string {
 		if ( isset( $args['user_agent'] ) ) {
@@ -40,6 +43,7 @@ trait UserAgent {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_user_agent_empty( array $args = [] ): bool {
 		return '' === trim( self::get_user_agent( $args ) );
@@ -54,6 +58,7 @@ trait UserAgent {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_user_agent_headless( array $args = [] ): bool {
 		$ua = self::get_user_agent( $args );
@@ -94,6 +99,7 @@ trait UserAgent {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_user_agent_outdated_browser( array $args = [] ): bool {
 		$ua = self::get_user_agent( $args );

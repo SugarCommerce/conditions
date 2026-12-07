@@ -19,6 +19,8 @@ use SugarCommerce\Conditions\Conditions;
 /**
  * Registering a set of conditions and each condition in it, normalised,
  * with the queries its pickers may make.
+ *
+ * @since 1.0.0
  */
 trait Registration {
 
@@ -48,6 +50,8 @@ trait Registration {
 	 *
 	 * @return void
 	 * @throws InvalidArgumentException If set_id is empty or already registered.
+	 *
+	 * @since 1.0.0
 	 */
 	public static function register_set( string $set_id, array $args = [] ): void {
 		if ( empty( $set_id ) ) {
@@ -131,6 +135,8 @@ trait Registration {
 	 *
 	 * @return void
 	 * @throws InvalidArgumentException If the condition is not a class, a built-in or a configuration.
+	 *
+	 * @since 1.0.0
 	 */
 	public static function register_condition( string $set_id, string $condition_id, array $args = [] ): void {
 		// Ensure set exists
@@ -191,6 +197,7 @@ trait Registration {
 	 * @param array  $conditions Array of conditions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function register_conditions_array( string $set_id, array $conditions ): void {
 		foreach ( $conditions as $key => $value ) {
@@ -220,6 +227,7 @@ trait Registration {
 	 * @param array  $args         The condition arguments.
 	 *
 	 * @return array Normalized configuration.
+	 * @since 1.0.0
 	 */
 	private static function normalize_condition_config( string $condition_id, array $args ): array {
 		return wp_parse_args( $args, [
@@ -246,6 +254,7 @@ trait Registration {
 	 * @param array $config Condition configuration.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function update_allowed_queries( array $config ): void {
 		$type = $config['type'] ?? '';

@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Options\Periods;
 use SugarCommerce\Conditions\Operators;
 
 /**
- * Class Post
- *
  * Provides post related conditions.
+ *
+ * @since 1.0.0
  */
 final class Post {
 
@@ -30,6 +30,7 @@ final class Post {
 	 * Get all post conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		return array_merge(
@@ -45,6 +46,7 @@ final class Post {
 	 * Get detail-related conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_detail_conditions(): array {
 		return [
@@ -163,6 +165,7 @@ final class Post {
 	 * Get date-related conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_date_conditions(): array {
 		return [
@@ -211,6 +214,7 @@ final class Post {
 	 * Get taxonomy-related conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_taxonomy_conditions(): array {
 		return [
@@ -256,6 +260,7 @@ final class Post {
 	 * Get content-related conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_content_conditions(): array {
 		return [
@@ -343,6 +348,7 @@ final class Post {
 	 * Get meta-related conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function get_meta_conditions(): array {
 		return [

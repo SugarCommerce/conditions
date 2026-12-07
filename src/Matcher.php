@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Models\MatchResult;
 use SugarCommerce\Conditions\Models\MatchResults;
 
 /**
- * Class Matcher
- *
  * Evaluates conditions and returns match results.
+ *
+ * @since 1.0.0
  */
 final class Matcher {
 
@@ -66,11 +66,13 @@ final class Matcher {
 	];
 
 	/**
-	 * Constructor.
+	 * Match one condition set's rules against the given values.
 	 *
 	 * @param string $set_id     The condition set ID.
 	 * @param array  $args       Arguments to evaluate against.
 	 * @param array  $query_args Optional. Query arguments for retrieving rules.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( string $set_id, array $args, array $query_args = [] ) {
 		$this->set_id     = $set_id;
@@ -94,6 +96,7 @@ final class Matcher {
 	 * @param array $conditions Groups of rules, as stored by the admin UI.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function matches( array $conditions ): bool {
 		return null !== $this->first_matching_group( $conditions );
@@ -109,6 +112,7 @@ final class Matcher {
 	 * @param array $conditions Groups of rules.
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function first_matching_group( array $conditions ): ?array {
 		foreach ( $conditions as $group ) {
@@ -124,6 +128,7 @@ final class Matcher {
 	 * Check conditions and return on first match.
 	 *
 	 * @return MatchResult
+	 * @since 1.0.0
 	 */
 	public function check(): MatchResult {
 		$rules = $this->get_rules();
@@ -150,6 +155,7 @@ final class Matcher {
 	 * Check all conditions and return all matches.
 	 *
 	 * @return MatchResults
+	 * @since 1.0.0
 	 */
 	public function check_all(): MatchResults {
 		$rules   = $this->get_rules();
@@ -180,6 +186,7 @@ final class Matcher {
 	 * @param array $group The condition group.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function check_group( array $group ): bool {
 		$rules = $group['rules'] ?? [];
@@ -220,6 +227,7 @@ final class Matcher {
 	 * @param array $rule The rule configuration.
 	 *
 	 * @return bool|null True if passed, false if failed, null if skipped.
+	 * @since 1.0.0
 	 */
 	private function check_rule( array $rule ): ?bool {
 		$condition_id = $rule['condition'] ?? '';
@@ -288,6 +296,7 @@ final class Matcher {
 	 * @param array $args       The evaluation context, with any unit for this rule.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	private function get_compare_value( array $condition, mixed $user_value, array $args ): mixed {
 		// If condition has an instance (class-based), use its method
@@ -317,6 +326,7 @@ final class Matcher {
 	 * @param mixed  $compare_value The actual value to compare against.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare( array $condition, string $operator, mixed $user_value, mixed $compare_value ): bool {
 		// If condition has an instance (class-based), use its compare method
@@ -342,6 +352,7 @@ final class Matcher {
 	 * is always forced to the set_id and cannot be overridden.
 	 *
 	 * @return WP_Post[]
+	 * @since 1.0.0
 	 */
 	private function get_rules(): array {
 		$args = wp_parse_args( $this->query_args, self::DEFAULT_QUERY_ARGS );

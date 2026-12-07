@@ -19,8 +19,6 @@ namespace SugarCommerce\Conditions\Helpers;
 use SugarCommerce\Conditions\Conditions;
 
 /**
- * Class Velocity
- *
  * The library keeps no orders, so it counts nothing itself. Each count is
  * answered by, in turn:
  *
@@ -34,6 +32,8 @@ use SugarCommerce\Conditions\Conditions;
  * match. It used to fall back to counting EDD's or WooCommerce's order
  * tables; the README shows that counter registered by the plugin that
  * knows the shop.
+ *
+ * @since 1.0.0
  */
 final class Velocity {
 
@@ -64,6 +64,7 @@ final class Velocity {
 	 * @param string    $unit   minute|hour|day|week|month|year.
 	 *
 	 * @return string e.g. "INTERVAL 60 MINUTE"
+	 * @since 1.0.0
 	 */
 	public static function to_interval( int|float $number, string $unit ): string {
 		$map = [
@@ -90,6 +91,7 @@ final class Velocity {
 	 * @param array $args The condition args.
 	 *
 	 * @return array{0:int,1:string} Amount and unit.
+	 * @since 1.0.0
 	 */
 	public static function resolve_window( array $args ): array {
 		$unit = is_scalar( $args['_unit'] ?? null ) ? (string) $args['_unit'] : 'hour';
@@ -112,6 +114,7 @@ final class Velocity {
 	 *                     the rule's unit.
 	 *
 	 * @return int|null The count, or null when nothing can answer.
+	 * @since 1.0.0
 	 */
 	public static function count( string $kind, array $args ): ?int {
 		if ( ! isset( self::KINDS[ $kind ] ) ) {
@@ -167,6 +170,7 @@ final class Velocity {
 	 * @param array $args Condition args.
 	 *
 	 * @return int[]
+	 * @since 1.0.0
 	 */
 	private static function product_ids( array $args ): array {
 		$ids = $args['product_ids'] ?? $args['cart_product_ids'] ?? [];
@@ -188,6 +192,7 @@ final class Velocity {
 	 * @param string|null $country   ISO-2 issuing country.
 	 *
 	 * @return string 40-char SHA-1 hex digest.
+	 * @since 1.0.0
 	 */
 	public static function compute_card_fingerprint(
 		string $brand,

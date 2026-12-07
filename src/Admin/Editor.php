@@ -21,9 +21,9 @@ use SugarCommerce\Conditions\Registry;
 use WP_Post;
 
 /**
- * Class Editor
- *
  * Renders the markup and the templates the builder script copies.
+ *
+ * @since 1.0.0
  */
 final class Editor {
 
@@ -33,6 +33,7 @@ final class Editor {
 	 * @param string $set_id The set.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function nonce_action( string $set_id ): string {
 		return 'save_conditions_' . $set_id;
@@ -45,6 +46,7 @@ final class Editor {
 	 * @param array   $metabox Metabox arguments.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function render( WP_Post $post, array $metabox ): void {
 		$set_id      = $metabox['args']['set_id'] ?? '';
@@ -94,6 +96,7 @@ final class Editor {
 	 * @param array $conditions The conditions array.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function render_templates( array $conditions ): void {
 		?>
@@ -169,6 +172,7 @@ final class Editor {
 	 * @param array $conditions The conditions to render.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function render_condition_options( array $conditions ): string {
 		// Group conditions by their group property

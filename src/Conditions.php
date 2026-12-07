@@ -21,12 +21,12 @@ use SugarCommerce\Conditions\Models\MatchResults;
 use SugarCommerce\Plugin\Build;
 
 /**
- * Class Conditions
- *
  * Static entry point. Replaces the old global helpers -- register_conditions(),
  * register_condition(), check_conditions(), check_all_conditions() -- which
  * were the one thing Strauss cannot prefix: two plugins bundling different
  * copies shared whichever copy declared them first.
+ *
+ * @since 1.0.0
  */
 final class Conditions {
 
@@ -79,6 +79,7 @@ final class Conditions {
 	 *                       derived prefix.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function use_prefix( string $prefix ): void {
 		$prefix       = strtolower( (string) preg_replace( '/[^A-Za-z0-9_]/', '', $prefix ) );
@@ -89,6 +90,7 @@ final class Conditions {
 	 * The prefix in use: the one chosen, else this build's own, '' for none.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function prefix(): string {
 		return self::$prefix ?? self::prefix_for( __NAMESPACE__ );
@@ -104,6 +106,7 @@ final class Conditions {
 	 * @param string $under The namespace this class is compiled under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function prefix_for( string $under ): string {
 		return str_replace( '-', '_', Build::name( $under, self::OWN_SEGMENTS ) );
@@ -115,6 +118,7 @@ final class Conditions {
 	 * @param string $name e.g. `set_registered`.
 	 *
 	 * @return string e.g. `myplugin_conditions_set_registered`.
+	 * @since 1.0.0
 	 */
 	public static function hook( string $name ): string {
 		$prefix = self::prefix();
@@ -126,6 +130,7 @@ final class Conditions {
 	 * This copy's REST namespace.
 	 *
 	 * @return string e.g. `myplugin-conditions/v1`.
+	 * @since 1.0.0
 	 */
 	public static function rest_namespace(): string {
 		return self::slug() . '/v1';
@@ -137,6 +142,7 @@ final class Conditions {
 	 * @param string $name e.g. `admin`.
 	 *
 	 * @return string e.g. `myplugin-conditions-admin`.
+	 * @since 1.0.0
 	 */
 	public static function handle( string $name ): string {
 		return self::slug() . '-' . $name;
@@ -146,6 +152,7 @@ final class Conditions {
 	 * The prefix and the library's name, joined for a URL or a handle.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function slug(): string {
 		$prefix = self::prefix();
@@ -174,6 +181,7 @@ final class Conditions {
 	 * @param array  $args   See {@see Registry::register_set()}.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function register( string $set_id, array $args = [] ): void {
 		Registry::register_set( $set_id, $args );
@@ -187,6 +195,7 @@ final class Conditions {
 	 * @param array  $args      The configuration, for a new id.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function add( string $set_id, string $condition, array $args = [] ): void {
 		Registry::register_condition( $set_id, $condition, $args );
@@ -205,6 +214,7 @@ final class Conditions {
 	 *                           the post type is always the set's.
 	 *
 	 * @return MatchResult
+	 * @since 1.0.0
 	 */
 	public static function check( string $set_id, array $args = [], array $query_args = [] ): MatchResult {
 		return ( new Matcher( $set_id, $args, $query_args ) )->check();
@@ -218,6 +228,7 @@ final class Conditions {
 	 * @param array  $query_args WP_Query arguments for which rules to read.
 	 *
 	 * @return MatchResults
+	 * @since 1.0.0
 	 */
 	public static function check_all( string $set_id, array $args = [], array $query_args = [] ): MatchResults {
 		return ( new Matcher( $set_id, $args, $query_args ) )->check_all();
@@ -235,6 +246,7 @@ final class Conditions {
 	 * @param array  $args   What the rules are judged against.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function matches( string $set_id, array $groups, array $args = [] ): bool {
 		return ( new Matcher( $set_id, $args ) )->matches( $groups );
@@ -264,6 +276,7 @@ final class Conditions {
 	 * @param callable $source The callable.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function provide( string $name, callable $source ): void {
 		self::$providers[ $name ] = $source;
@@ -275,6 +288,7 @@ final class Conditions {
 	 * @param string $name The provider's name.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function has_provider( string $name ): bool {
 		return isset( self::$providers[ $name ] );
@@ -287,6 +301,7 @@ final class Conditions {
 	 * @param mixed  $fallback What to answer without one.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	public static function provided( string $name, mixed $fallback = null ): mixed {
 		return isset( self::$providers[ $name ] ) ? call_user_func( self::$providers[ $name ] ) : $fallback;
@@ -296,6 +311,7 @@ final class Conditions {
 	 * Forget every set, condition, provider and the prefix (for tests).
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function reset(): void {
 		self::$prefix    = null;

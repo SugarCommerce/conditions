@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Options;
 
 /**
- * Class Attributes
- *
  * Standardized attribute definitions for condition fields.
+ *
+ * @since 1.0.0
  */
 final class Attributes {
 
@@ -26,6 +26,7 @@ final class Attributes {
 	 * Get clothing/product sizes.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_sizes(): array {
 		return [
@@ -56,6 +57,7 @@ final class Attributes {
 	 * Get extended clothing/product sizes.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_sizes_extended(): array {
 		return [
@@ -98,6 +100,7 @@ final class Attributes {
 	 * Get product condition options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_conditions(): array {
 		return [

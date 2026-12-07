@@ -18,9 +18,9 @@ namespace SugarCommerce\Conditions\Helpers;
 use WP_Post;
 
 /**
- * Class Post
- *
  * Utilities for retrieving post data in conditions.
+ *
+ * @since 1.0.0
  */
 final class Post {
 
@@ -30,6 +30,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return WP_Post|null
+	 * @since 1.0.0
 	 */
 	public static function get( array $args ): ?WP_Post {
 		$post_id = $args['post_id'] ?? get_the_ID();
@@ -47,6 +48,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The post status, or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_status( array $args ): string {
 		$post = self::get( $args );
@@ -60,6 +62,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The post type, or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_type( array $args ): string {
 		$post = self::get( $args );
@@ -73,6 +76,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The author ID, or 0 if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_author( array $args ): int {
 		$post = self::get( $args );
@@ -87,6 +91,7 @@ final class Post {
 	 * @param string $taxonomy The taxonomy to get terms from.
 	 *
 	 * @return array<int>
+	 * @since 1.0.0
 	 */
 	public static function get_terms( array $args, string $taxonomy ): array {
 		$post_id = $args['post_id'] ?? get_the_ID();
@@ -110,6 +115,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return array<int>
+	 * @since 1.0.0
 	 */
 	public static function get_all_terms( array $args ): array {
 		$post_id = $args['post_id'] ?? get_the_ID();
@@ -144,6 +150,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The age in the specified unit, or 0 if post not found.
+	 * @since 1.0.0
 	 */
 	public static function get_age( array $args ): int {
 		$post = self::get( $args );
@@ -163,6 +170,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_title( array $args ): string {
 		$post = self::get( $args );
@@ -176,6 +184,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_slug( array $args ): string {
 		$post = self::get( $args );
@@ -189,6 +198,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_password_protected( array $args ): bool {
 		$post = self::get( $args );
@@ -202,6 +212,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function get_menu_order( array $args ): int {
 		$post = self::get( $args );
@@ -215,6 +226,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The parent post ID, or 0 if no parent.
+	 * @since 1.0.0
 	 */
 	public static function get_parent( array $args ): int {
 		$post = self::get( $args );
@@ -228,6 +240,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The template slug, or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_template( array $args ): string {
 		$post = self::get( $args );
@@ -247,6 +260,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The post format, or 'standard' if none set.
+	 * @since 1.0.0
 	 */
 	public static function get_format( array $args ): string {
 		$post = self::get( $args );
@@ -266,6 +280,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool True if post has featured image.
+	 * @since 1.0.0
 	 */
 	public static function has_featured_image( array $args ): bool {
 		$post = self::get( $args );
@@ -279,6 +294,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The comment count.
+	 * @since 1.0.0
 	 */
 	public static function get_comment_count( array $args ): int {
 		$post = self::get( $args );
@@ -292,6 +308,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string The comment status ('open' or 'closed').
+	 * @since 1.0.0
 	 */
 	public static function get_comment_status( array $args ): string {
 		$post = self::get( $args );
@@ -305,6 +322,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool True if post is sticky.
+	 * @since 1.0.0
 	 */
 	public static function is_sticky( array $args ): bool {
 		$post = self::get( $args );
@@ -318,6 +336,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool True if post has an excerpt.
+	 * @since 1.0.0
 	 */
 	public static function has_excerpt( array $args ): bool {
 		$post = self::get( $args );
@@ -331,6 +350,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int The word count.
+	 * @since 1.0.0
 	 */
 	public static function get_word_count( array $args ): int {
 		$post = self::get( $args );
@@ -351,6 +371,7 @@ final class Post {
 	 * @param string|null $user_value The shortcode tag to check for.
 	 *
 	 * @return bool True if post contains the shortcode.
+	 * @since 1.0.0
 	 */
 	public static function has_shortcode( array $args, ?string $user_value ): bool {
 		$post = self::get( $args );
@@ -369,6 +390,7 @@ final class Post {
 	 * @param string|null $user_value The block name to check for (e.g., 'core/image').
 	 *
 	 * @return bool True if post contains the block.
+	 * @since 1.0.0
 	 */
 	public static function has_block( array $args, ?string $user_value ): bool {
 		$post = self::get( $args );
@@ -387,6 +409,7 @@ final class Post {
 	 * @param string|null $user_value The user value in format "meta_key:value".
 	 *
 	 * @return string The meta value or empty string if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_meta_text( array $args, ?string $user_value ): string {
 		$post = self::get( $args );
@@ -407,6 +430,7 @@ final class Post {
 	 * @param string|null $user_value The user value in format "meta_key:value".
 	 *
 	 * @return float The meta value or 0 if not found.
+	 * @since 1.0.0
 	 */
 	public static function get_meta_number( array $args, ?string $user_value ): float {
 		$post = self::get( $args );
@@ -426,6 +450,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string Date in Y-m-d format.
+	 * @since 1.0.0
 	 */
 	public static function get_date_created( array $args ): string {
 		$post = self::get( $args );
@@ -443,6 +468,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string Date in Y-m-d format.
+	 * @since 1.0.0
 	 */
 	public static function get_date_modified( array $args ): string {
 		$post = self::get( $args );
@@ -460,6 +486,7 @@ final class Post {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return int Age in the specified unit.
+	 * @since 1.0.0
 	 */
 	public static function get_modified_age( array $args ): int {
 		$post = self::get( $args );
@@ -486,6 +513,7 @@ final class Post {
 	 * @param string  $unit  The unit to return.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	private static function age( WP_Post $post, string $field, string $unit ): int {
 		$timestamp = function_exists( 'get_post_timestamp' )
@@ -503,6 +531,7 @@ final class Post {
 	 * @param string $local The local column.
 	 *
 	 * @return int|false
+	 * @since 1.0.0
 	 */
 	private static function local_timestamp( string $local ): int|false {
 		if ( '' === $local || str_starts_with( $local, '0000' ) ) {

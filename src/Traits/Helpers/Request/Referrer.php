@@ -14,6 +14,8 @@ use SugarCommerce\Network\Referrer as Referrers;
 /**
  * Where a visitor came from: the referrer, its host and domain, and
  * whether it was another site.
+ *
+ * @since 1.0.0
  */
 trait Referrer {
 
@@ -23,6 +25,7 @@ trait Referrer {
 	 * @param array $args The condition arguments. `referrer_url` overrides.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_referrer( array $args = [] ): string {
 		if ( isset( $args['referrer_url'] ) && is_scalar( $args['referrer_url'] ) ) {
@@ -43,6 +46,7 @@ trait Referrer {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_referrer_host( array $args = [] ): string {
 		$host = wp_parse_url( self::get_referrer( $args ), PHP_URL_HOST );
@@ -56,6 +60,7 @@ trait Referrer {
 	 * @param array $args The condition arguments. `referrer_domain` overrides.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_referrer_domain( array $args = [] ): string {
 		if ( isset( $args['referrer_domain'] ) && is_scalar( $args['referrer_domain'] ) ) {
@@ -71,6 +76,7 @@ trait Referrer {
 	 * @param array $args The condition arguments. `has_referrer` overrides.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function has_referrer( array $args = [] ): bool {
 		return (bool) ( $args['has_referrer'] ?? ( '' !== self::get_referrer( $args ) ) );
@@ -82,6 +88,7 @@ trait Referrer {
 	 * @param array $args The condition arguments. `is_external_referrer` overrides.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_external_referrer( array $args = [] ): bool {
 		if ( isset( $args['is_external_referrer'] ) ) {

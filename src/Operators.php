@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions;
 
 /**
- * Class Operators
- *
  * Manages operators for different condition types.
+ *
+ * @since 1.0.0
  */
 final class Operators {
 
@@ -30,6 +30,7 @@ final class Operators {
 	 * Equality operators (single value).
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function equality(): array {
 		return [
@@ -42,6 +43,7 @@ final class Operators {
 	 * Numeric comparison operators.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function numeric(): array {
 		return [
@@ -58,6 +60,7 @@ final class Operators {
 	 * Boolean operators.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function boolean(): array {
 		return [
@@ -74,6 +77,7 @@ final class Operators {
 	 * Text comparison operators.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function text(): array {
 		return [
@@ -90,6 +94,7 @@ final class Operators {
 	 * Text comparison operators with regex support.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function text_advanced(): array {
 		return array_merge( self::text(), [
@@ -107,6 +112,7 @@ final class Operators {
 	 * Used for: select (multiple), post, term, ajax types.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function collection(): array {
 		return [
@@ -122,6 +128,7 @@ final class Operators {
 	 * Used when "all" doesn't make logical sense (e.g., user type).
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function collection_any_none(): array {
 		return [
@@ -137,6 +144,7 @@ final class Operators {
 	 * Example: "Has shortcode", "Has block", "Contains tag".
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function contains(): array {
 		return [
@@ -153,6 +161,7 @@ final class Operators {
 	 * Date comparison operators.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function date(): array {
 		return [
@@ -169,6 +178,7 @@ final class Operators {
 	 * Time comparison operators.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function time(): array {
 		return [
@@ -189,6 +199,7 @@ final class Operators {
 	 * Supports exact match, CIDR notation, and wildcards.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function ip(): array {
 		return [
@@ -203,6 +214,7 @@ final class Operators {
 	 * Supports full email, @domain.com, .tld, and partial domain matching.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function email(): array {
 		return [
@@ -215,6 +227,7 @@ final class Operators {
 	 * Tags/pattern operators - all matching modes.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function tags(): array {
 		return [
@@ -235,6 +248,7 @@ final class Operators {
 	 * Common use case for domain matching.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function tags_ends(): array {
 		return [
@@ -251,6 +265,7 @@ final class Operators {
 	 * Convince helper method, not passed in the JS
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function tags_exact(): array {
 		return [
@@ -270,6 +285,7 @@ final class Operators {
 	 * @param bool   $multiple Whether multiple selection is enabled.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function for_type( string $type, bool $multiple = false ): array {
 		return match ( $type ) {
@@ -293,6 +309,7 @@ final class Operators {
 	 * Used for passing to JavaScript.
 	 *
 	 * @return array<string, array<string, string>>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		return [

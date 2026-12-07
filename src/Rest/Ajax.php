@@ -21,9 +21,9 @@ use WP_Error;
 use WP_REST_Request;
 
 /**
- * Class Ajax
- *
  * Handles AJAX requests for custom condition types.
+ *
+ * @since 1.0.0
  */
 final class Ajax {
 
@@ -33,6 +33,7 @@ final class Ajax {
 	 * @param WP_REST_Request $request The request object.
 	 *
 	 * @return array|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function handle( WP_REST_Request $request ) {
 		$set_id       = $request->get_param( 'set_id' );

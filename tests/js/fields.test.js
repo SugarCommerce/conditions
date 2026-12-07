@@ -31,6 +31,12 @@ function draw( condition, value ) {
 	return wrapper;
 }
 
+/**
+ * The options chosen in a select.
+ *
+ * @param {HTMLSelectElement} select The select.
+ * @return {Array} `[ value, label ]` for each chosen option.
+ */
 const selected = ( select ) =>
 	[ ...select.selectedOptions ].map( ( o ) => [ o.value, o.textContent ] );
 

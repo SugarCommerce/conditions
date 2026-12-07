@@ -33,11 +33,21 @@ function select( markup ) {
 	return wrapper.firstElementChild;
 }
 
+/**
+ * A multiple select that searches pages, with two chosen.
+ *
+ * @return {HTMLSelectElement} The select.
+ */
 const post = () =>
 	select(
 		'<select class="value-select conditions-ajax-select multiple" multiple data-type="post" data-post-type="page"><option value="4" selected>4</option><option value="9" selected>9</option></select>'
 	);
 
+/**
+ * A select that searches through a condition's own callback.
+ *
+ * @return {HTMLSelectElement} The select.
+ */
 const custom = () =>
 	select(
 		'<select class="value-select conditions-custom-ajax-select" data-type="ajax" data-set-id="discount_rule" data-condition-id="customer"><option value="a@b.c" selected>a@b.c</option></select>'

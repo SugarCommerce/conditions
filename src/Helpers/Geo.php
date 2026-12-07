@@ -19,10 +19,10 @@ use Locale;
 use SugarCommerce\Conditions\Conditions;
 
 /**
- * Class Geo
- *
  * Utilities for geo-mismatch conditions. The library does no geo-IP lookups:
  * countries arrive in the arguments, or from the `country` provider.
+ *
+ * @since 1.0.0
  */
 final class Geo {
 
@@ -42,6 +42,7 @@ final class Geo {
 	 * @param array $args Condition args (`ip_country`, `billing_country`).
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function ip_matches_billing( array $args ): bool {
 		return self::same( $args['ip_country'] ?? '', $args['billing_country'] ?? '' );
@@ -53,6 +54,7 @@ final class Geo {
 	 * @param array $args Condition args (`card_country`, `billing_country`).
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function card_matches_billing( array $args ): bool {
 		return self::same( $args['card_country'] ?? '', $args['billing_country'] ?? '' );
@@ -65,6 +67,7 @@ final class Geo {
 	 * @param mixed $b The other.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function same( mixed $a, mixed $b ): bool {
 		$a = self::normalize( $a );
@@ -82,6 +85,7 @@ final class Geo {
 	 * @param array $args Condition args (`geo_distance_km`).
 	 *
 	 * @return float
+	 * @since 1.0.0
 	 */
 	public static function get_distance_km( array $args ): float {
 		return is_numeric( $args['geo_distance_km'] ?? null ) ? (float) $args['geo_distance_km'] : 0.0;
@@ -96,6 +100,7 @@ final class Geo {
 	 * @param float $lng2 Target longitude.
 	 *
 	 * @return float Distance in kilometres, to two places.
+	 * @since 1.0.0
 	 */
 	public static function haversine( float $lat1, float $lng1, float $lat2, float $lng2 ): float {
 		$earth_km = 6371.0;
@@ -117,6 +122,7 @@ final class Geo {
 	 * up to date.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_country_options(): array {
 		$names = Conditions::provided( 'countries' );
@@ -149,6 +155,7 @@ final class Geo {
 	 * @param string $code Two-letter code.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function name( string $code ): string {
 		if ( ! class_exists( Locale::class ) ) {
@@ -167,6 +174,7 @@ final class Geo {
 	 * @param mixed $value Raw value from args.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function normalize( mixed $value ): string {
 		return is_scalar( $value ) ? strtoupper( trim( (string) $value ) ) : '';

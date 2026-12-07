@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Helpers;
 
 /**
- * Class Context
- *
  * Utilities for checking execution context in conditions.
+ *
+ * @since 1.0.0
  */
 final class Context {
 
@@ -28,6 +28,7 @@ final class Context {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_rest( array $args = [] ): bool {
 		return (bool) ( $args['is_rest'] ?? wp_is_serving_rest_request() );
@@ -39,6 +40,7 @@ final class Context {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_cli( array $args = [] ): bool {
 		return (bool) ( $args['is_cli'] ?? ( defined( 'WP_CLI' ) && WP_CLI ) );
@@ -50,6 +52,7 @@ final class Context {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_debug( array $args = [] ): bool {
 		return (bool) ( $args['is_debug'] ?? ( defined( 'WP_DEBUG' ) && WP_DEBUG ) );
@@ -61,6 +64,7 @@ final class Context {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_local( array $args = [] ): bool {
 		if ( isset( $args['is_local'] ) ) {
@@ -80,6 +84,7 @@ final class Context {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string One of: local, development, staging, production
+	 * @since 1.0.0
 	 */
 	public static function get_environment( array $args = [] ): string {
 		if ( isset( $args['environment'] ) ) {

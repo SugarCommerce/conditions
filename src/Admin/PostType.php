@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Admin;
 
 /**
- * Class PostType
- *
  * Manages custom post type registration and related functionality.
+ *
+ * @since 1.0.0
  */
 final class PostType {
 
@@ -37,10 +37,12 @@ final class PostType {
 	private array $config;
 
 	/**
-	 * Constructor.
+	 * Make the post type one condition set's rules are kept in.
 	 *
 	 * @param string $set_id The condition set ID.
 	 * @param array  $config The condition set configuration.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( string $set_id, array $config ) {
 		$this->set_id = $set_id;
@@ -51,6 +53,7 @@ final class PostType {
 	 * Register the post type and hook into WordPress.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register(): void {
 		// Don't register if already registered
@@ -66,6 +69,7 @@ final class PostType {
 	 * Register the custom post type.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_post_type(): void {
 		$labels = $this->get_labels();
@@ -104,6 +108,7 @@ final class PostType {
 	 * meta was ever gated on the set's capability. Now the post type is too.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function capabilities(): array {
 		$capability = (string) ( $this->config['capability'] ?? 'manage_options' );
@@ -130,6 +135,7 @@ final class PostType {
 	 * Register WordPress hooks.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_hooks(): void {
 		// Custom post updated messages
@@ -159,6 +165,7 @@ final class PostType {
 	 * Get the post type labels.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function get_labels(): array {
 		$singular = $this->config['labels']['singular'];
@@ -207,6 +214,7 @@ final class PostType {
 	 * Determine menu visibility for the post type.
 	 *
 	 * @return bool|string
+	 * @since 1.0.0
 	 */
 	private function determine_menu_visibility(): bool|string {
 		// Explicitly hidden
@@ -229,6 +237,7 @@ final class PostType {
 	 * @param array $messages The messages array.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function filter_post_updated_messages( array $messages ): array {
 		global $post;
@@ -295,6 +304,7 @@ final class PostType {
 	 * @param string $parent_file The parent file.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function filter_parent_file( string $parent_file ): string {
 		global $current_screen;
@@ -312,6 +322,7 @@ final class PostType {
 	 * @param string|null $submenu_file The submenu file.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function filter_submenu_file( ?string $submenu_file ): ?string {
 		global $current_screen;
@@ -329,6 +340,7 @@ final class PostType {
 	 * @param int $post_id The post ID being trashed.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function handle_trash_redirect( int $post_id ): void {
 		$post = get_post( $post_id );
@@ -358,6 +370,7 @@ final class PostType {
 	 * Display trash notice with undo link.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function display_trash_notice(): void {
 		// Read-only: this renders the notice WordPress redirected here to show,
@@ -418,6 +431,7 @@ final class PostType {
 	 * Get the set ID.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_set_id(): string {
 		return $this->set_id;
@@ -427,6 +441,7 @@ final class PostType {
 	 * Get the configuration.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function get_config(): array {
 		return $this->config;

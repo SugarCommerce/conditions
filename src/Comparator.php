@@ -19,9 +19,9 @@ use SugarCommerce\Conditions\Helpers\Email;
 use SugarCommerce\Network\Range;
 
 /**
- * Class Comparator
- *
  * Performs comparisons based on field type.
+ *
+ * @since 1.0.0
  */
 final class Comparator {
 
@@ -40,10 +40,12 @@ final class Comparator {
 	private bool $multiple;
 
 	/**
-	 * Constructor.
+	 * Compare values the way a field of this type holds them.
 	 *
 	 * @param string $type     The field type.
 	 * @param bool   $multiple Whether multiple selection is enabled.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( string $type, bool $multiple = false ) {
 		$this->type     = $type;
@@ -58,6 +60,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The actual value to compare against.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function compare( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		// Operator-based routing (allows flexible input types)
@@ -95,6 +98,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_numeric( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		// A rule without a number cannot be judged.
@@ -139,6 +143,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_text( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$user_value    = (string) $user_value;
@@ -174,6 +179,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_equality( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		return match ( $operator ) {
@@ -197,6 +203,7 @@ final class Comparator {
 	 * @param mixed $b The other.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function same( mixed $a, mixed $b ): bool {
 		// Nothing is not the same as anything, the empty option included.
@@ -234,6 +241,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value (actual items).
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_collection( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		// Normalize to arrays
@@ -264,6 +272,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The actual IP address to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_ip( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$compare_value = (string) $compare_value;
@@ -298,6 +307,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The actual email address to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_email( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$compare_value = (string) $compare_value;
@@ -338,6 +348,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The actual value to check against.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_tags( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$tags = (array) $user_value;
@@ -407,6 +418,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_boolean( string $operator, mixed $compare_value ): bool {
 		// No answer is not "no". A provider that could not be reached, or a
@@ -440,6 +452,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_date( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$user_date    = self::to_timestamp( $user_value );
@@ -474,6 +487,7 @@ final class Comparator {
 	 * @param mixed  $compare_value The compare value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function compare_time( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		// "1970-01-01 " followed by nothing parses as midnight, so a missing
@@ -508,6 +522,7 @@ final class Comparator {
 	 * @param mixed $value A date string or a timestamp.
 	 *
 	 * @return int|false
+	 * @since 1.0.0
 	 */
 	private static function to_timestamp( mixed $value ): int|false {
 		if ( is_int( $value ) || is_float( $value ) ) {

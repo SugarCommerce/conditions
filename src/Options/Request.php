@@ -16,10 +16,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Options;
 
 /**
- * Class Request
- *
  * Request methods, browser languages and UTM parameters as
  * [{value, label}, ...].
+ *
+ * @since 1.0.0
  */
 final class Request {
 
@@ -27,6 +27,7 @@ final class Request {
 	 * Get HTTP request method options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_methods(): array {
 		return self::options( array_combine(
@@ -42,6 +43,7 @@ final class Request {
 	 * browser -- and a tag with a region only that region.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_languages(): array {
 		return self::options( [
@@ -92,6 +94,7 @@ final class Request {
 	 * The UTM parameters, for a rule's unit.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_utm_parameters(): array {
 		return self::options( [
@@ -109,6 +112,7 @@ final class Request {
 	 * @param array<string, string> $pairs The pairs.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function options( array $pairs ): array {
 		$out = [];

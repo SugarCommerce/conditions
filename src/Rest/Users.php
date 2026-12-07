@@ -22,9 +22,9 @@ use WP_REST_Response;
 use WP_User;
 
 /**
- * Class Users
- *
  * REST endpoint for searching users.
+ *
+ * @since 1.0.0
  */
 final class Users {
 
@@ -34,6 +34,7 @@ final class Users {
 	 * @param WP_REST_Request $request The request object.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function search( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$role    = $request->get_param( 'role' );

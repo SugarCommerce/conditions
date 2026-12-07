@@ -205,9 +205,33 @@ const pairs = ( group, first, rules ) =>
 		];
 	} );
 
+/**
+ * The page's jQuery, looked up when called: a test may load it late.
+ *
+ * @return {Function} jQuery.
+ */
 const $ = () => window.jQuery;
+
+/**
+ * Every rule group on the page.
+ *
+ * @return {Element[]} The groups, in order.
+ */
 const groups = () => [ ...document.querySelectorAll( '.condition-group' ) ];
+
+/**
+ * The rule rows of one group.
+ *
+ * @param {Element} group The group.
+ * @return {Element[]} Its rows, in order.
+ */
 const rowsOf = ( group ) => [ ...group.querySelectorAll( '.condition-row' ) ];
+
+/**
+ * Click an element as a person would.
+ *
+ * @param {HTMLElement} element What to click.
+ */
 const click = ( element ) => element.click();
 
 /**

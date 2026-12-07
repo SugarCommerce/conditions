@@ -21,9 +21,9 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Class Terms
- *
  * REST endpoint for searching terms.
+ *
+ * @since 1.0.0
  */
 final class Terms {
 
@@ -33,6 +33,7 @@ final class Terms {
 	 * @param WP_REST_Request $request The request object.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function search( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$taxonomy = $request->get_param( 'taxonomy' );
@@ -106,6 +107,7 @@ final class Terms {
 	 * @param \WP_Term $term The term object.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function get_term_label( \WP_Term $term ): string {
 		$label = $term->name;

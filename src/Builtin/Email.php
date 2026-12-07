@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Helpers\Email as EmailHelper;
 use SugarCommerce\Conditions\Operators;
 
 /**
- * Class Email
- *
  * Provides email-pattern conditions.
+ *
+ * @since 1.0.0
  */
 final class Email {
 
@@ -30,6 +30,7 @@ final class Email {
 	 * Get all email conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$group = __( 'Email', 'sugarcommerce' );

@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Options;
 
 /**
- * Class Periods
- *
  * Standardized time period definitions for number_unit fields and select options.
+ *
+ * @since 1.0.0
  */
 final class Periods {
 
@@ -30,6 +30,7 @@ final class Periods {
 	 * Used for conditions like "Orders in last X hours/days/weeks".
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_window_units(): array {
 		$windows = [
@@ -63,6 +64,7 @@ final class Periods {
 	 * Get time unit options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_units(): array {
 		return [
@@ -99,6 +101,7 @@ final class Periods {
 	 * Used for conditions like "Account age > X days".
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_age_units(): array {
 		return [
@@ -129,6 +132,7 @@ final class Periods {
 	 * Used for subscription/recurring billing cycle conditions.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_billing_periods(): array {
 		return [
@@ -165,6 +169,7 @@ final class Periods {
 	 * Used for software license expiration conditions.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_license_exp_units(): array {
 		return [
@@ -193,6 +198,7 @@ final class Periods {
 	 * Get month options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_months(): array {
 		return [
@@ -251,6 +257,7 @@ final class Periods {
 	 * Get quarter options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_quarters(): array {
 		return [
@@ -279,6 +286,7 @@ final class Periods {
 	 * Values use ISO-8601 numeric representation (1 = Monday, 7 = Sunday).
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_days_of_week(): array {
 		return [
@@ -317,6 +325,7 @@ final class Periods {
 	 * Get time of day options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public static function get_times_of_day(): array {
 		return [

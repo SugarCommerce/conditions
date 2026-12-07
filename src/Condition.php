@@ -18,9 +18,9 @@ namespace SugarCommerce\Conditions;
 
 
 /**
- * Class Condition
- *
  * Base class for creating custom conditions.
+ *
+ * @since 1.0.0
  */
 abstract class Condition {
 
@@ -98,6 +98,7 @@ abstract class Condition {
 	 * Get the condition name/identifier.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_name(): string {
 		return $this->name;
@@ -107,6 +108,7 @@ abstract class Condition {
 	 * Get the display label.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_label(): string {
 		return $this->label;
@@ -116,6 +118,7 @@ abstract class Condition {
 	 * Get the group for organizing conditions.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_group(): string {
 		return $this->group;
@@ -125,6 +128,7 @@ abstract class Condition {
 	 * Get the field type.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_type(): string {
 		return $this->type;
@@ -134,6 +138,7 @@ abstract class Condition {
 	 * Whether this condition supports multiple selection.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_multiple(): bool {
 		return $this->multiple;
@@ -143,6 +148,7 @@ abstract class Condition {
 	 * Get required arguments.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function get_required_args(): array {
 		return $this->required_args;
@@ -154,6 +160,7 @@ abstract class Condition {
 	 * Override in child class for custom operators.
 	 *
 	 * @return array<string, string> Array of operator => label.
+	 * @since 1.0.0
 	 */
 	public function get_operators(): array {
 		return Operators::for_type( $this->type, $this->multiple );
@@ -165,6 +172,7 @@ abstract class Condition {
 	 * Override in child class to provide options.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public function get_options(): array {
 		return [];
@@ -176,6 +184,7 @@ abstract class Condition {
 	 * Override in child class to provide units.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	public function get_units(): array {
 		return [];
@@ -190,6 +199,7 @@ abstract class Condition {
 	 * @param mixed $user_value The value configured by the user in the admin UI.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	public function get_compare_value( array $args, mixed $user_value = null ): mixed {
 		if ( $this->arg && isset( $args[ $this->arg ] ) ) {
@@ -209,6 +219,7 @@ abstract class Condition {
 	 * @param mixed  $compare_value The actual value to compare against.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function compare( string $operator, mixed $user_value, mixed $compare_value ): bool {
 		$comparator = new Comparator( $this->type, $this->multiple );
@@ -224,6 +235,7 @@ abstract class Condition {
 	 * @param array $args Arguments passed to the matcher.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function validate( array $args ): bool {
 		foreach ( $this->required_args as $arg ) {
@@ -241,6 +253,7 @@ abstract class Condition {
 	 * Used by the registry to store condition configuration.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function to_array(): array {
 		return [

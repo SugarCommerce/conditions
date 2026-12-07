@@ -22,9 +22,9 @@ use SugarCommerce\Conditions\Helpers\Geo as GeoHelper;
 use SugarCommerce\Conditions\Operators;
 
 /**
- * Class Geo
- *
  * Provides geographic-mismatch conditions.
+ *
+ * @since 1.0.0
  */
 final class Geo {
 
@@ -32,6 +32,7 @@ final class Geo {
 	 * Get all geo conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$group = __( 'Geo', 'sugarcommerce' );

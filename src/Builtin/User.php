@@ -20,9 +20,9 @@ use SugarCommerce\Conditions\Options\Periods;
 use SugarCommerce\Conditions\Operators;
 
 /**
- * Class User
- *
  * Provides user related conditions.
+ *
+ * @since 1.0.0
  */
 final class User {
 
@@ -30,6 +30,7 @@ final class User {
 	 * Get all user conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		return [

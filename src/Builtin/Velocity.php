@@ -21,9 +21,9 @@ use SugarCommerce\Conditions\Helpers\Velocity as VelocityHelper;
 use SugarCommerce\Conditions\Options\Periods;
 
 /**
- * Class Velocity
- *
  * Provides order-velocity conditions for fraud detection.
+ *
+ * @since 1.0.0
  */
 final class Velocity {
 
@@ -31,6 +31,7 @@ final class Velocity {
 	 * Get all velocity conditions.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	public static function get_all(): array {
 		$group = __( 'Order Velocity', 'sugarcommerce' );

@@ -21,9 +21,9 @@ use SugarCommerce\Conditions\Registry;
 use SugarCommerce\Plugin\Assets as PackageAssets;
 
 /**
- * Class Assets
- *
  * Manages admin assets for conditions UI.
+ *
+ * @since 1.0.0
  */
 final class Assets {
 
@@ -42,9 +42,11 @@ final class Assets {
 	private array $set_ids = [];
 
 	/**
-	 * Constructor.
+	 * Load the builder's assets on the screens of these condition sets.
 	 *
 	 * @param array $set_ids Array of condition set IDs.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $set_ids = [] ) {
 		$this->set_ids = $set_ids;
@@ -54,6 +56,7 @@ final class Assets {
 	 * Register asset hooks.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
@@ -65,6 +68,7 @@ final class Assets {
 	 * @param string $set_id The condition set ID.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function add_set_id( string $set_id ): void {
 		if ( ! in_array( $set_id, $this->set_ids, true ) ) {
@@ -78,6 +82,7 @@ final class Assets {
 	 * @param string $hook Current admin page hook.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue_assets( string $hook ): void {
 		global $post_type;
@@ -138,6 +143,7 @@ final class Assets {
 	 * @param string[] $deps   Handles it needs that it does not import.
 	 *
 	 * @return bool False when the script was never built.
+	 * @since 1.0.0
 	 */
 	private static function register_builder( string $handle, array $deps ): bool {
 		$file = 'build/conditions.js';
@@ -175,6 +181,7 @@ final class Assets {
 	 * @param string $post_type The current post type.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function get_localized_data( string $post_type ): array {
 		$data = [
@@ -205,6 +212,7 @@ final class Assets {
 	 * @param array $conditions Resolved conditions.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function for_script( array $conditions ): array {
 		foreach ( $conditions as $id => $condition ) {
@@ -222,6 +230,7 @@ final class Assets {
 	 * Get i18n strings for JavaScript.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function get_i18n_strings(): array {
 		$strings = [
@@ -265,6 +274,7 @@ final class Assets {
 	 * The library's assets folder on disk.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function dir(): string {
 		return dirname( __DIR__, 2 ) . '/assets';
@@ -279,6 +289,7 @@ final class Assets {
 	 * @param string $file e.g. `build/conditions.js`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function url( string $file ): string {
 		$base = (string) apply_filters( Conditions::hook( 'assets_url' ), self::base_url() );
@@ -292,6 +303,7 @@ final class Assets {
 	 * @param string $file e.g. `css/conditions.css`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function version( string $file ): string {
 		$time = @filemtime( self::dir() . '/' . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- a missing file is a version, not a warning.
@@ -303,6 +315,7 @@ final class Assets {
 	 * The assets folder's URL.
 	 *
 	 * @return string Empty when the folder is somewhere WordPress does not serve.
+	 * @since 1.0.0
 	 */
 	public static function base_url(): string {
 		return PackageAssets::locate( __FILE__ )['url'] ?? '';

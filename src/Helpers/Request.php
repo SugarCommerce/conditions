@@ -22,11 +22,11 @@ use SugarCommerce\Network\AcceptLanguage;
 use SugarCommerce\Network\IP;
 
 /**
- * Class Request
- *
  * Every getter takes the condition arguments first: a value passed in wins,
  * so a rule can be judged for a request that is not this one -- an order
  * placed earlier, a webhook, a test.
+ *
+ * @since 1.0.0
  */
 final class Request {
 
@@ -53,6 +53,7 @@ final class Request {
 	 * @param string $key    Key to read.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function read( array $source, string $key ): string {
 		if ( ! isset( $source[ $key ] ) || ! is_scalar( $source[ $key ] ) ) {
@@ -82,6 +83,7 @@ final class Request {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public static function get_ip( array $args = [] ): ?string {
 		if ( isset( $args['ip_address'] ) && is_scalar( $args['ip_address'] ) ) {
@@ -109,6 +111,7 @@ final class Request {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string|null Two-letter code, or null when nothing trustworthy says.
+	 * @since 1.0.0
 	 */
 	public static function get_country( array $args = [] ): ?string {
 		$code = $args['country'] ?? Conditions::provided( 'country' );
@@ -135,6 +138,7 @@ final class Request {
 	 *                    the header, as a tag or a list of them.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function get_languages( array $args = [] ): array {
 		$header = $args['accept_language'] ?? null;
@@ -164,6 +168,7 @@ final class Request {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_current_url( array $args = [] ): string {
 		if ( isset( $args['current_url'] ) ) {
@@ -189,6 +194,7 @@ final class Request {
 	 * @param array $args The condition arguments.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function get_method( array $args = [] ): string {
 		return strtoupper( (string) ( $args['request_method'] ?? ( self::read( $_SERVER, 'REQUEST_METHOD' ) ?: 'GET' ) ) );
@@ -201,6 +207,7 @@ final class Request {
 	 * @param string|null $user_value The cookie name to check.
 	 *
 	 * @return string The cookie name if it exists, empty string otherwise.
+	 * @since 1.0.0
 	 */
 	public static function cookie_exists( array $args, ?string $user_value ): string {
 		if ( null === $user_value || '' === $user_value ) {
@@ -219,6 +226,7 @@ final class Request {
 	 * @param string|null $user_value The input in format "cookie_name:expected_value".
 	 *
 	 * @return string The cookie value or empty string.
+	 * @since 1.0.0
 	 */
 	public static function get_cookie_value( array $args, ?string $user_value ): string {
 		if ( null === $user_value || ! str_contains( $user_value, ':' ) ) {
@@ -237,6 +245,7 @@ final class Request {
 	 * @param string|null $user_value The input in format "Header-Name:expected_value".
 	 *
 	 * @return string The header value or empty string.
+	 * @since 1.0.0
 	 */
 	public static function get_header_value( array $args, ?string $user_value ): string {
 		if ( null === $user_value || ! str_contains( $user_value, ':' ) ) {
@@ -266,6 +275,7 @@ final class Request {
 	 *                    parameter, and `utm_{name}` overrides the query.
 	 *
 	 * @return string The value, or ''.
+	 * @since 1.0.0
 	 */
 	public static function get_utm_parameter( array $args ): string {
 		$name = strtolower( (string) Parse::text_unit( $args, 'source' )['unit'] );
