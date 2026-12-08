@@ -340,7 +340,7 @@ starts only the builders that name it.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * sugarcommerce/network and sugarcommerce/plugin
 
 ## License
