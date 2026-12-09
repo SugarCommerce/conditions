@@ -129,37 +129,17 @@ final class MetaBox {
 			return;
 		}
 
-		// Verify nonce. The action names the set, so a form for one set
-		// cannot write another set's rules.
-		if ( ! isset( $_POST['conditions_nonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['conditions_nonce'] ) ), Editor::nonce_action( $this->set_id ) ) ) {
-			return;
-		}
-
 		// Don't save on autosave
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
 
-		// Check permissions
-		$capability = $this->config['capability'] ?? 'manage_options';
-		if ( ! current_user_can( $capability, $post_id ) ) {
+		// The set's nonce and capability, the form unslashed and sanitized.
+		$conditions = Editor::posted( $this->set_id, $post_id );
+
+		if ( null === $conditions ) {
 			return;
 		}
-
-		// Unslash before sanitizing, not after. WordPress slashes every value in
-		// $_POST, and these are rule values an admin typed: a regex condition
-		// like /^buyer\@example\.com$/ comes back with its backslashes doubled
-		// and gains another pair on every re-save, until the pattern no longer
-		// matches anything. Values with an apostrophe have the same problem.
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitizer::sanitize_conditions() handles this, per-condition.
-		$raw_conditions = isset( $_POST['_conditions'] ) ? wp_unslash( $_POST['_conditions'] ) : [];
-
-		// Get condition configurations for custom sanitization
-		$condition_configs = Registry::get_conditions_raw( $this->set_id );
-
-		// Sanitize with condition configs for custom sanitizers
-		$conditions = Sanitizer::sanitize_conditions( $raw_conditions, $condition_configs );
 
 		/**
 		 * Filter the conditions before saving.

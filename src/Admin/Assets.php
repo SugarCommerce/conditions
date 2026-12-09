@@ -96,6 +96,21 @@ final class Assets {
 			return;
 		}
 
+		$this->enqueue_set( $post_type );
+	}
+
+	/**
+	 * Load the builder for one set on the current screen.
+	 *
+	 * What a set's own edit screens load, for a screen that draws the builder
+	 * itself -- a set registered with `'post_type' => false`.
+	 *
+	 * @param string $set_id The set.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public function enqueue_set( string $set_id ): void {
 		$select2 = Conditions::handle( 'select2' );
 		$admin   = Conditions::handle( 'admin' );
 
@@ -123,8 +138,8 @@ final class Assets {
 				. 'window.SugarCommerceConditions[%1$s]=window.SugarCommerceConditions[%1$s]||{};'
 				. 'window.SugarCommerceConditions[%1$s][%2$s]=%3$s;',
 				wp_json_encode( $admin ),
-				wp_json_encode( $post_type ),
-				wp_json_encode( $this->get_localized_data( $post_type ) )
+				wp_json_encode( $set_id ),
+				wp_json_encode( $this->get_localized_data( $set_id ) )
 			),
 			'before'
 		);

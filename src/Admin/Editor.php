@@ -40,6 +40,49 @@ final class Editor {
 	}
 
 	/**
+	 * The groups the builder posted for a set, sanitized.
+	 *
+	 * Null unless the form carries the set's nonce and the user holds the
+	 * set's capability -- so a form for one set cannot write another's.
+	 *
+	 * Unslashed, then sanitized per condition. Not slashed again: a caller
+	 * writing through update_post_meta() or another meta function that
+	 * unslashes what it is given passes wp_slash( $groups ), or a regex rule
+	 * loses its backslashes on the way in.
+	 *
+	 * @param string $set_id    The set.
+	 * @param int    $object_id The object being saved, for the capability check.
+	 *
+	 * @return array|null
+	 * @since 1.0.0
+	 */
+	public static function posted( string $set_id, int $object_id = 0 ): ?array {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a nonce is compared, not stored.
+		$nonce = isset( $_POST['conditions_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['conditions_nonce'] ) ) : '';
+
+		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::nonce_action( $set_id ) ) ) {
+			return null;
+		}
+
+		$config     = Registry::get_set( $set_id ) ?? [];
+		$capability = (string) ( $config['capability'] ?? 'manage_options' );
+
+		if ( ! ( $object_id > 0 ? current_user_can( $capability, $object_id ) : current_user_can( $capability ) ) ) {
+			return null;
+		}
+
+		// Unslash before sanitizing, not after. WordPress slashes every value in
+		// $_POST, and these are rule values an admin typed: a regex condition
+		// like /^buyer\@example\.com$/ comes back with its backslashes doubled
+		// and gains another pair on every re-save, until the pattern no longer
+		// matches anything. Values with an apostrophe have the same problem.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitizer::sanitize_conditions() handles this, per-condition.
+		$raw = isset( $_POST['_conditions'] ) ? wp_unslash( $_POST['_conditions'] ) : [];
+
+		return Sanitizer::sanitize_conditions( $raw, Registry::get_conditions_raw( $set_id ) );
+	}
+
+	/**
 	 * Render the meta box.
 	 *
 	 * @param WP_Post $post    The post object.
@@ -49,15 +92,28 @@ final class Editor {
 	 * @since 1.0.0
 	 */
 	public static function render( WP_Post $post, array $metabox ): void {
-		$set_id      = $metabox['args']['set_id'] ?? '';
+		$saved = get_post_meta( $post->ID, Registry::META_KEY, true );
+
+		self::output( (string) ( $metabox['args']['set_id'] ?? '' ), is_array( $saved ) ? $saved : [] );
+	}
+
+	/**
+	 * Draw the builder for a set, holding these groups.
+	 *
+	 * Anywhere a form is submitted: the meta box above, or the edit screen of
+	 * whatever object a caller keeps its rules on. The rows post as
+	 * `_conditions`, with the set's nonce as `conditions_nonce`.
+	 *
+	 * @param string $set_id The set.
+	 * @param array  $saved  The groups to show, as the editor saves them.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public static function output( string $set_id, array $saved ): void {
 		$conditions  = Registry::get_conditions( $set_id );
-		$saved       = get_post_meta( $post->ID, Registry::META_KEY, true );
 		$config      = Registry::get_set( $set_id );
 		$description = $config['description'] ?? '';
-
-		if ( empty( $saved ) || ! is_array( $saved ) ) {
-			$saved = [];
-		}
 
 		// Nonce for security
 		wp_nonce_field( self::nonce_action( $set_id ), 'conditions_nonce' );

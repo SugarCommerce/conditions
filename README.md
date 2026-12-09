@@ -90,6 +90,7 @@ editing, publishing, trashing — not only for the conditions.
 | `supports` | `title`, `page-attributes` | the Order box sets the order rules are checked in |
 | `description`, `metabox_title` | — | the builder's text |
 | `redirect` | — | `after_trash` admin path, `show_undo` |
+| `post_type` | `true` | `false` when you keep the rules yourself (below) |
 
 `Conditions::add( 'discount_rule', 'is_weekend' )` adds a condition later —
 to your set or to one another plugin registered.
@@ -155,6 +156,21 @@ the same way:
 ```php
 Conditions::matches( 'discount_rule', $groups, $args );   // bool
 ( new Matcher( 'discount_rule', $args ) )->first_matching_group( $groups );
+```
+
+Register such a set with `'post_type' => false` -- no post type, no meta
+box -- and draw the builder inside your own object's form:
+
+```php
+Conditions::register( 'auto_discount', [ 'post_type' => false, 'capability' => 'manage_shop_discounts', 'conditions' => [ 'user_role' ] ] );
+
+add_action( 'admin_enqueue_scripts', fn() => Conditions::enqueue_editor( 'auto_discount' ) );  // on your screen only
+Conditions::editor( 'auto_discount', $saved_groups );                                          // inside your <form>
+
+$groups = Conditions::posted( 'auto_discount', $object_id );   // null without the set's nonce or capability
+if ( null !== $groups ) {
+	update_metadata( 'my_object', $object_id, '_conditions', wp_slash( $groups ) );   // unslashed: slash for meta
+}
 ```
 
 ## What the library cannot know

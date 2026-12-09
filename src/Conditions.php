@@ -16,6 +16,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Conditions;
 
+use SugarCommerce\Conditions\Admin\Editor;
 use SugarCommerce\Conditions\Models\MatchResult;
 use SugarCommerce\Conditions\Models\MatchResults;
 use SugarCommerce\Plugin\Build;
@@ -250,6 +251,56 @@ final class Conditions {
 	 */
 	public static function matches( string $set_id, array $groups, array $args = [] ): bool {
 		return ( new Matcher( $set_id, $args ) )->matches( $groups );
+	}
+
+	/** Rules kept elsewhere ******************************************************/
+
+	/**
+	 * Draw the builder for a set, holding these groups.
+	 *
+	 * For a set registered with `'post_type' => false`, whose rules live on
+	 * an object of the caller's -- drawn inside that object's own form, and
+	 * read back from it with posted(). Load its scripts with enqueue_editor().
+	 *
+	 * @param string $set_id The set.
+	 * @param array  $groups The saved groups, as the editor saves them.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public static function editor( string $set_id, array $groups ): void {
+		Editor::output( $set_id, $groups );
+	}
+
+	/**
+	 * Load the builder's scripts and styles for a set on this screen.
+	 *
+	 * Call it from admin_enqueue_scripts on the screen that draws editor().
+	 *
+	 * @param string $set_id The set.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public static function enqueue_editor( string $set_id ): void {
+		Registry::init();
+		Registry::get_assets_instance()?->enqueue_set( $set_id );
+	}
+
+	/**
+	 * The groups the builder posted for a set, sanitized.
+	 *
+	 * Null without the set's nonce or capability. Unslashed: pass
+	 * wp_slash( $groups ) to a meta function that unslashes what it stores.
+	 *
+	 * @param string $set_id    The set.
+	 * @param int    $object_id The object being saved, for the capability check.
+	 *
+	 * @return array|null
+	 * @since 1.0.0
+	 */
+	public static function posted( string $set_id, int $object_id = 0 ): ?array {
+		return Editor::posted( $set_id, $object_id );
 	}
 
 	/** Providers *****************************************************************/

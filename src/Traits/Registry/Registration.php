@@ -46,6 +46,9 @@ trait Registration {
 	 * @type array   $supports      Post type supports array.
 	 * @type bool    $show_ui       Whether the edit screens exist (default true).
 	 * @type bool    $show_in_menu  Whether the post type has a menu item.
+	 * @type bool    $post_type     False when the caller keeps the rules itself (another
+	 *                              object's meta, an option, a table): no post type, no
+	 *                              meta box -- draw the builder with Conditions::editor().
 	 *                              }
 	 *
 	 * @return void
@@ -85,6 +88,7 @@ trait Registration {
 			// page-attributes is the Order box. Rules are checked in
 			// menu_order, and without the box nothing could set one.
 			'supports'      => [ 'title', 'page-attributes' ],
+			'post_type'     => true,
 		];
 
 		$args = wp_parse_args( $args, $defaults );
@@ -105,16 +109,17 @@ trait Registration {
 			self::register_conditions_array( $set_id, $args['conditions'] );
 		}
 
-		// Register the post type
-		self::$post_types[ $set_id ] = new PostType( $set_id, $args );
-		self::$post_types[ $set_id ]->register();
+		// Rules kept by the caller need no post type, meta box or edit
+		// screen: the caller draws the builder where its object is edited.
+		if ( false !== $args['post_type'] ) {
+			self::$post_types[ $set_id ] = new PostType( $set_id, $args );
+			self::$post_types[ $set_id ]->register();
 
-		// Register the meta box
-		self::$meta_boxes[ $set_id ] = new MetaBox( $set_id, $args );
-		self::$meta_boxes[ $set_id ]->register();
+			self::$meta_boxes[ $set_id ] = new MetaBox( $set_id, $args );
+			self::$meta_boxes[ $set_id ]->register();
 
-		// Add to assets tracking
-		self::$assets?->add_set_id( $set_id );
+			self::$assets?->add_set_id( $set_id );
+		}
 
 		/**
 		 * Action fired after a condition set is registered:
