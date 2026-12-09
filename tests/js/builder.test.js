@@ -525,7 +525,7 @@ describe( 'a saved rule', () => {
 		] );
 	} );
 
-	test( 'the searched fields show labels, asked once each with the nonce', async () => {
+	test( 'the searched fields show titles: posts, terms and users as the editor found them, a custom search asked once with the nonce', async () => {
 		editorPage( SAVED );
 		await init( fetcher, build )[ 0 ].settled();
 
@@ -533,9 +533,6 @@ describe( 'a saved rule', () => {
 			window.SugarCommerceConditions[ build ].discount_rule.restUrl;
 
 		expect( fetcher.calls.map( ( c ) => c.url ) ).toEqual( [
-			`${ rest }/posts?include=4%2C9&post_type=page`,
-			`${ rest }/terms?include=3&taxonomy=category`,
-			`${ rest }/users?include=1&role=administrator%2Ceditor`,
 			`${ rest }/ajax?set_id=discount_rule&condition_id=customer&include=ann%40x.com`,
 		] );
 		expect(

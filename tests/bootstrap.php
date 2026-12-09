@@ -55,6 +55,8 @@ function wpc_reset(): void {
 	$GLOBALS['wpc_timezone']   = 'UTC';
 	$GLOBALS['wpc_scripts']    = [];
 	$GLOBALS['wpc_terms']      = [];
+	$GLOBALS['wpc_term_rows']  = [];
+	$GLOBALS['wpc_user_rows']  = [];
 }
 
 wpc_reset();
@@ -209,6 +211,7 @@ function is_email( $email ) {
 
 function get_posts( $args = [] ) {
 	$GLOBALS['wpc_last_query'] = $args;
+	wpc_record( 'get_posts', [ $args ] );
 
 	return $GLOBALS['wpc_posts'];
 }
@@ -646,8 +649,24 @@ if ( ! function_exists( 'get_users' ) ) {
 	 */
 	function get_users( $args = [] ) {
 		$GLOBALS['wpc_user_query'] = $args;
+		wpc_record( 'get_users', [ $args ] );
 
-		return [];
+		return $GLOBALS['wpc_user_rows'] ?? [];
+	}
+}
+
+if ( ! function_exists( 'get_terms' ) ) {
+	/**
+	 * Terms for a query: $GLOBALS['wpc_term_rows'], with the query recorded.
+	 *
+	 * @param array $args The query.
+	 *
+	 * @return array
+	 */
+	function get_terms( $args = [] ) {
+		wpc_record( 'get_terms', [ $args ] );
+
+		return $GLOBALS['wpc_term_rows'] ?? [];
 	}
 }
 

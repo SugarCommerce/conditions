@@ -34,6 +34,27 @@ export function savedGroups( container ) {
 }
 
 /**
+ * The titles of the posts, terms and users the saved groups hold, as the
+ * editor looked them up: `{ post: { 6045: 'Title' }, term: {…}, user: {…} }`.
+ *
+ * @param {Element} container The `.condition-groups`.
+ * @return {Object} The labels by kind; empty kinds when there are none or the data is not an object.
+ */
+export function savedLabels( container ) {
+	try {
+		const labels = JSON.parse(
+			container.getAttribute( 'data-labels' ) || '{}'
+		);
+
+		return labels && typeof labels === 'object' && ! Array.isArray( labels )
+			? labels
+			: {};
+	} catch {
+		return {};
+	}
+}
+
+/**
  * Start this build's builders on the page, if it has any.
  *
  * Only the builders whose `data-build` names this build: another plugin's
@@ -64,6 +85,7 @@ export function start( builder, fetcher, handle ) {
 		...settings( readConfig( builder, handle ) ),
 		builder,
 		container: builder.querySelector( '.condition-groups' ),
+		labels: savedLabels( builder.querySelector( '.condition-groups' ) ),
 		setId: builder.getAttribute( 'data-set-id' ) || '',
 		fetcher,
 		pending: [],

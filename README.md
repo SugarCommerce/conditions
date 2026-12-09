@@ -280,12 +280,20 @@ edit screens only; `…_assets_url` still moves it with the stylesheets.
 | `builder/operators` | which operators a condition offers -- `Operators::for_type()`'s answer |
 | `builder/fields` | the value field for each type, and the names the save reads |
 | `builder/tags` | the free-entry fields: what splits entries and what is accepted (tags, IP/CIDR, email patterns) |
-| `builder/search` | the post, term, user and `ajax` pickers' REST requests, and labelling saved values |
+| `builder/search` | the post, term, user and `ajax` pickers' REST requests, and labelling an `ajax` picker's saved values |
 | `builder/selects` | which picker each select becomes |
 | `builder/serialize` | a row read back as a saved rule, for Duplicate |
 | `builder/templates` | a group, a row and an OR copied from the `<template>`s `Admin\Editor` draws |
 | `lib/select2` | the one place Select2 -- and through it jQuery -- is reached |
 | `lib/config`, `lib/dom` | what PHP handed over (`window.SugarCommerceConditions[ $handle ][ $set ]`) and which builders are this build's; escaping |
+
+A saved post, term or user is stored as its id, and is drawn with its title:
+`Admin\Editor` looks up every saved rule's ids at once (`Admin\Labels`, one
+query for the posts, one for the terms, one for the users) and hands the
+titles to the builder as `data-labels`, so a reloaded rule reads "Summer Pack",
+not "6045", with no request from the browser. A post since deleted shows as its
+id and is saved as it was. A condition's own `ajax` search labels its saved
+values by asking its callback with `include`.
 
 Select2 stays: it is bundled, loaded by its own handle, and it brings jQuery.
 Only `lib/select2` touches it, reading `window.jQuery` when it is wanted --
@@ -343,7 +351,8 @@ starts only the builders that name it.
 * Learning who is on the site: a user picker matches email addresses only
   for someone who may `list_users`, as core's users route does; it answers
   with display names, never addresses.
-* Unpublished titles: the post picker lists published posts only.
+* Unpublished titles: the post picker lists published posts only. A saved
+  rule's own posts are named whatever their status, to whoever may edit it.
 * A spoofed visitor address: the IP is `REMOTE_ADDR` unless a provider that
   knows the site's proxies says otherwise, and a CDN's country header is not
   read on its own.

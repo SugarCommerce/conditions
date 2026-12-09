@@ -13,7 +13,8 @@ read back what WordPress was asked to do.
   (`wp_admin_notice()`, copied verbatim into `bootstrap.php`), the REST
   check and reading a list. `AssetsTest` covers the builder's script: built,
   registered from its manifest, moved by the assets URL filter, and the
-  templates it copies.
+  templates it copies. `LabelsTest` covers the titles a saved rule's posts,
+  terms and users are drawn with: one query per kind.
 - **Helpers** -- IP patterns (network's `Range`, through the comparator and
   the sanitiser), email patterns, the request (and what it refuses to
   believe), the velocity counts, a user's capabilities as `user_can()` answers

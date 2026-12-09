@@ -58,15 +58,20 @@ const unitOptions = ( condition, unit ) =>
 
 /**
  * A selected option for each saved value: what free-entry and searched
- * fields start with (a searched field relabels them once it has asked).
+ * fields start with. A post, term or user reads as the title the editor
+ * looked up (`labels`); one it has none for, as its id. A custom search
+ * relabels its values once it has asked.
  *
- * @param {Array} values The saved values.
+ * @param {Array}  values The saved values.
+ * @param {Object} labels Value => title, for a post, term or user field.
  * @return {Object[]} The options.
  */
-const savedOptions = ( values ) =>
+const savedOptions = ( values, labels = {} ) =>
 	values.map(
 		( value ) =>
-			html`<option value="${ value }" selected>${ value }</option>`
+			html`<option value="${ value }" selected>${
+				labels[ value ] ?? value
+			}</option>`
 	);
 
 /**
@@ -229,15 +234,17 @@ const freeEntry = ( className, placeholder, name, condition, value ) =>
 	}">${ savedOptions( asList( value ) ) }</select>`;
 
 /**
- * A select that searches posts, terms or users over REST.
+ * A select that searches posts, terms or users over REST, its saved values
+ * drawn with their titles.
  *
  * @param {string} name      The field name.
  * @param {Object} condition The condition.
  * @param {*}      value     The saved value.
- * @param {Object} i18n      The builder's strings.
+ * @param {Object} context   `{ i18n, labels }`.
  * @return {Object} The select.
  */
-function searched( name, condition, value, i18n ) {
+function searched( name, condition, value, context ) {
+	const i18n = context.i18n;
 	const type = condition.type;
 	let role = '';
 
@@ -262,7 +269,8 @@ function searched( name, condition, value, i18n ) {
 			? html` data-taxonomy="${ condition.taxonomy }"`
 			: ''
 	}${ role ? html` data-role="${ role }"` : '' }>${ savedOptions(
-		asList( value )
+		asList( value ),
+		context.labels?.[ type ] || {}
 	) }</select>`;
 }
 
@@ -358,7 +366,7 @@ export function valueField( context, conditionId, groupId, ruleId, value ) {
 		case 'post':
 		case 'term':
 		case 'user':
-			return String( searched( name, condition, value, context.i18n ) );
+			return String( searched( name, condition, value, context ) );
 
 		case 'ajax':
 			return String(

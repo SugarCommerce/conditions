@@ -4,9 +4,10 @@
  *
  * Posts, terms and users are searched at `{restUrl}/posts`, `/terms` and
  * `/users` with the field's post type, taxonomy or role; a condition with its
- * own `ajax` callback at `{restUrl}/ajax` with its set and condition. The
- * same routes, given `include`, label the values a saved rule already holds
- * -- which is how a reloaded rule shows titles rather than ids.
+ * own `ajax` callback at `{restUrl}/ajax` with its set and condition. That
+ * route, given `include`, labels the values a saved rule already holds; a
+ * saved post, term or user is drawn with its title by the editor
+ * (Admin\Labels), so nothing is asked for it.
  *
  * The network is an argument (`fetcher`, apiFetch's shape), so the requests
  * can be checked without one.

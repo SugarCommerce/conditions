@@ -3,8 +3,10 @@
  *
  * The condition select reads "Group → Label" once chosen. A value select is
  * searchable (`conditions-select2`), takes typed entries (tags, IPs, email
- * patterns), or searches a REST route and labels its saved values
- * (`conditions-ajax-select`, `conditions-custom-ajax-select`).
+ * patterns), or searches a REST route (`conditions-ajax-select`, whose saved
+ * posts, terms and users the editor drew with their titles, and
+ * `conditions-custom-ajax-select`, which labels its saved values by asking
+ * its callback).
  */
 
 import { enhance, isEnhanced, refresh } from '../lib/select2';
@@ -53,7 +55,7 @@ export function enhanceCondition( select, i18n ) {
  *
  * @param {HTMLSelectElement} select  The value select.
  * @param {Object}            context `{ i18n, restUrl, nonce, fetcher }`.
- * @return {Promise<boolean>|null} The saved values being labelled, for a select that searches.
+ * @return {Promise<boolean>|null} The saved values being labelled, for a custom search.
  */
 export function enhanceValue( select, context ) {
 	if ( isEnhanced( select ) ) {
@@ -93,5 +95,7 @@ export function enhanceValue( select, context ) {
 			search( context.fetcher, source, term, context.nonce ),
 	} );
 
-	return label( context.fetcher, select, source, context.nonce, refresh );
+	return source.custom
+		? label( context.fetcher, select, source, context.nonce, refresh )
+		: null;
 }

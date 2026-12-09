@@ -83,6 +83,20 @@ final class Editor {
 	}
 
 	/**
+	 * The titles of the posts, terms and users the groups hold, as the
+	 * builder reads them: id => title by kind, each an object in JSON.
+	 *
+	 * @param array                $saved      The groups.
+	 * @param array<string, array> $conditions The set's conditions.
+	 *
+	 * @return array<string, object>
+	 * @since 1.0.0
+	 */
+	private static function labels( array $saved, array $conditions ): array {
+		return array_map( static fn( array $labels ): object => (object) $labels, Labels::for_groups( $saved, $conditions ) );
+	}
+
+	/**
 	 * Render the meta box.
 	 *
 	 * @param WP_Post $post    The post object.
@@ -130,7 +144,7 @@ final class Editor {
 				</p>
 			<?php endif; ?>
 
-			<div class="condition-groups" data-conditions='<?php echo esc_attr( wp_json_encode( $saved ) ); ?>'>
+			<div class="condition-groups" data-conditions='<?php echo esc_attr( wp_json_encode( $saved ) ); ?>' data-labels='<?php echo esc_attr( wp_json_encode( self::labels( $saved, $conditions ) ) ); ?>'>
 				<!-- Groups will be rendered by JavaScript -->
 			</div>
 

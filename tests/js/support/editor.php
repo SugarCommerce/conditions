@@ -169,6 +169,11 @@ $saved = isset( $argv[1] ) ? json_decode( (string) file_get_contents( $argv[1] )
 
 $GLOBALS['wpc_post_meta'][7][ Registry::META_KEY ] = $saved;
 
+// What the editor finds when it looks up the saved posts, terms and users.
+$GLOBALS['wpc_posts']     = [ new WP_Post( 4, 'Page 4', 'page' ), new WP_Post( 9, 'Page 9', 'page' ) ];
+$GLOBALS['wpc_term_rows'] = [ (object) [ 'term_id' => 3, 'name' => 'Term 3' ] ];
+$GLOBALS['wpc_user_rows'] = [ (object) [ 'ID' => 1, 'display_name' => 'User 1' ] ];
+
 ob_start();
 Editor::render( new WP_Post( 7, 'A rule', 'discount_rule' ), [ 'args' => [ 'set_id' => 'discount_rule' ] ] );
 $html = (string) ob_get_clean();
