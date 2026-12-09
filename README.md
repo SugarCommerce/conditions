@@ -173,6 +173,23 @@ if ( null !== $groups ) {
 }
 ```
 
+## Asking before everything is known
+
+`matches()` lets a rule it cannot judge -- a missing argument -- pass, so
+long as another rule in its group was judged. A check asked early, before
+the buyer's email or country, needs a third answer instead:
+
+```php
+Conditions::verdict( 'discount_rule', $groups, $args );   // true, false, or null: ask again later
+( new Matcher( 'discount_rule', $args ) )->judge( $group['rules'] );   // one AND group, the same three answers
+```
+
+A rule that mixes "which product" with "who" can be read in halves:
+`Groups::split( $groups, [ 'edd_product', 'edd_product_categories' ] )`
+gives each group's rules on those conditions (`in`) and the rest (`out`),
+and `Groups::condition_ids( $groups )` names every condition a rule uses --
+so a caller works out only the arguments its rules ask about.
+
 ## What the library cannot know
 
 It reads no forwarding headers and carries no country names. Hand it what it
@@ -339,7 +356,7 @@ starts only the builders that name it.
 ## Source layout
 
 * `src/Conditions.php` (configuration and hooks), `Registry.php` (sets and
-  conditions, with `src/Traits/Registry/Registration.php`), `Matcher.php`,
+  conditions, with `src/Traits/Registry/Registration.php`), `Matcher.php`, `Groups.php`,
   `Comparator.php`, `Operators.php`, `Condition.php`.
 * `src/Models/`: what a check answers, `MatchResult` and `MatchResults`
   (`SugarCommerce\Conditions\Models\…`), read-only.

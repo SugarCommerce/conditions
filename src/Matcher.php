@@ -125,6 +125,74 @@ final class Matcher {
 	}
 
 	/**
+	 * Whether the groups match, do not, or cannot be told yet.
+	 *
+	 * matches() reads a rule it cannot judge -- an argument the caller does
+	 * not have yet -- as passing, as long as another rule in the group was
+	 * judged. That is right for a check that runs once with everything known,
+	 * and wrong for one asked early: a store refusing "this product, to
+	 * buyers in Russia" before it knows the buyer's country would refuse
+	 * everybody. This keeps the third answer.
+	 *
+	 * True when some group had every rule judged and passing; false when
+	 * every group had a rule judged and failing (an empty or unfinished
+	 * group counts as failing, as it does in matches()); null otherwise --
+	 * ask again when more is known.
+	 *
+	 * @param array $conditions Groups of rules.
+	 *
+	 * @return bool|null
+	 * @since 1.0.0
+	 */
+	public function verdict( array $conditions ): ?bool {
+		$unknown = false;
+
+		foreach ( $conditions as $group ) {
+			$result = is_array( $group ) ? $this->judge( $group['rules'] ?? [] ) : false;
+
+			if ( true === $result ) {
+				return true;
+			}
+
+			$unknown = $unknown || null === $result;
+		}
+
+		return $unknown ? null : false;
+	}
+
+	/**
+	 * Judge one AND list of rules, keeping "cannot tell".
+	 *
+	 * False as soon as a rule is judged and fails; null when none failed but
+	 * one could not be judged; true when every rule was judged and passed.
+	 * A list with no rules is false: nobody finished writing it.
+	 *
+	 * @param array $rules The rules of one group.
+	 *
+	 * @return bool|null
+	 * @since 1.0.0
+	 */
+	public function judge( array $rules ): ?bool {
+		if ( empty( $rules ) ) {
+			return false;
+		}
+
+		$unknown = false;
+
+		foreach ( $rules as $rule ) {
+			$result = is_array( $rule ) ? $this->check_rule( $rule ) : null;
+
+			if ( false === $result ) {
+				return false;
+			}
+
+			$unknown = $unknown || null === $result;
+		}
+
+		return $unknown ? null : true;
+	}
+
+	/**
 	 * Check conditions and return on first match.
 	 *
 	 * @return MatchResult

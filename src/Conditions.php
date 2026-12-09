@@ -253,6 +253,24 @@ final class Conditions {
 		return ( new Matcher( $set_id, $args ) )->matches( $groups );
 	}
 
+	/**
+	 * Whether groups of rules match, do not, or cannot be told yet.
+	 *
+	 * matches() with a third answer, for a check asked before everything is
+	 * known: null when no group failed outright but a rule could not be
+	 * judged. See {@see Matcher::verdict()}.
+	 *
+	 * @param string $set_id The set whose conditions the rules use.
+	 * @param array  $groups Groups of rules, as the editor saves them.
+	 * @param array  $args   What the rules are judged against.
+	 *
+	 * @return bool|null
+	 * @since 1.0.0
+	 */
+	public static function verdict( string $set_id, array $groups, array $args = [] ): ?bool {
+		return ( new Matcher( $set_id, $args ) )->verdict( $groups );
+	}
+
 	/** Rules kept elsewhere ******************************************************/
 
 	/**

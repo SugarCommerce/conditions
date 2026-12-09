@@ -87,6 +87,11 @@ final class Post {
 	/**
 	 * Get post terms for a taxonomy.
 	 *
+	 * Through the object term cache (get_the_terms()), not a query of its
+	 * own: a rule about a category is judged once per product, and a page of
+	 * fifty products whose terms WP_Query has already primed would otherwise
+	 * ask the database fifty more times.
+	 *
 	 * @param array  $args     The arguments including post_id.
 	 * @param string $taxonomy The taxonomy to get terms from.
 	 *
@@ -94,19 +99,19 @@ final class Post {
 	 * @since 1.0.0
 	 */
 	public static function get_terms( array $args, string $taxonomy ): array {
-		$post_id = $args['post_id'] ?? get_the_ID();
+		$post_id = (int) ( $args['post_id'] ?? get_the_ID() );
 
-		if ( ! $post_id ) {
+		if ( $post_id <= 0 ) {
 			return [];
 		}
 
-		$terms = wp_get_post_terms( $post_id, $taxonomy, [ 'fields' => 'ids' ] );
+		$terms = get_the_terms( $post_id, $taxonomy );
 
-		if ( is_wp_error( $terms ) ) {
+		if ( ! is_array( $terms ) ) {
 			return [];
 		}
 
-		return $terms;
+		return array_values( array_map( static fn( $term ): int => (int) $term->term_id, $terms ) );
 	}
 
 	/**
@@ -134,11 +139,7 @@ final class Post {
 		$all_terms  = [];
 
 		foreach ( $taxonomies as $taxonomy ) {
-			$terms = wp_get_post_terms( $post_id, $taxonomy, [ 'fields' => 'ids' ] );
-
-			if ( ! is_wp_error( $terms ) ) {
-				$all_terms = array_merge( $all_terms, $terms );
-			}
+			$all_terms = array_merge( $all_terms, self::get_terms( [ 'post_id' => $post_id ], $taxonomy ) );
 		}
 
 		return array_unique( $all_terms );

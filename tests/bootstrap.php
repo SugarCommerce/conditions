@@ -54,6 +54,7 @@ function wpc_reset(): void {
 	$GLOBALS['wpc_post_by_id'] = [];
 	$GLOBALS['wpc_timezone']   = 'UTC';
 	$GLOBALS['wpc_scripts']    = [];
+	$GLOBALS['wpc_terms']      = [];
 }
 
 wpc_reset();
@@ -166,6 +167,20 @@ function user_can( $user, $capability, ...$args ) {
 
 function get_post( $post = null ) {
 	return $GLOBALS['wpc_post_by_id'][ is_object( $post ) ? $post->ID : $post ] ?? null;
+}
+
+/**
+ * The terms staged for a post, as the object term cache would answer.
+ *
+ * @param int    $post_id  The post.
+ * @param string $taxonomy The taxonomy.
+ *
+ * @return array|false
+ */
+function get_the_terms( $post_id, $taxonomy ) {
+	wpc_record( 'get_the_terms', [ $post_id, $taxonomy ] );
+
+	return $GLOBALS['wpc_terms'][ $post_id ][ $taxonomy ] ?? false;
 }
 
 function get_the_ID() {

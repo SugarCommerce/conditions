@@ -184,4 +184,16 @@ final class UserPostTest extends TestCase {
 		$this->assertSame( 2, Post::get_age( [ 'post_id' => 5, '_unit' => 'hour' ] ) );
 		$this->assertSame( [ 'date' ], array_column( $GLOBALS['wpc_calls']['get_post_timestamp'] ?? [], 1 ) );
 	}
+
+	/**
+	 * A post's terms come from the object term cache, not a query of their
+	 * own: a category rule is judged once per product on a page of them.
+	 */
+	public function test_terms_are_read_through_the_term_cache(): void {
+		$GLOBALS['wpc_terms'][5]['download_category'] = [ (object) [ 'term_id' => 3 ], (object) [ 'term_id' => '8' ] ];
+
+		$this->assertSame( [ 3, 8 ], Post::get_terms( [ 'post_id' => 5 ], 'download_category' ) );
+		$this->assertSame( [], Post::get_terms( [ 'post_id' => 6 ], 'download_category' ) );
+		$this->assertSame( [ [ 5, 'download_category' ], [ 6, 'download_category' ] ], $GLOBALS['wpc_calls']['get_the_terms'] );
+	}
 }
