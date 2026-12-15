@@ -349,6 +349,13 @@ final class Matcher {
 		// Get compare value (passing user_value for conditions that need it)
 		$compare_value = $this->get_compare_value( $condition, $user_value, $args );
 
+		// No value is no answer. Left to the comparator, "is not 5" and "is
+		// none of" pass for it; a set that pays money asks for the rule to
+		// fail instead, so it never applies on something it could not read.
+		if ( null === $compare_value && ! empty( Registry::get_set( $this->set_id )['unknown_fails'] ) ) {
+			return false;
+		}
+
 		// A condition may reshape the rule's value before it is compared. The
 		// key:value conditions need this: the helper reads the key half to
 		// know what to fetch, and the comparator wants the value half. Without

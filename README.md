@@ -152,6 +152,13 @@ that failed is not a "no". A rule naming a condition the set does not have
 — an add-on's, after the add-on is switched off — fails its group; it is
 never skipped.
 
+A condition whose value cannot be read — `compare_value` gives null: an
+order that could not be found, an integration that cannot say — is "no
+value". The comparator lets "is not 5" and "is none of" pass for it. A set
+whose rules pay money registers with `'unknown_fails' => true`, and then such
+a rule fails whatever its operator, so it never applies on something it
+could not check.
+
 Rules kept somewhere else — a term, an option, your own table — are judged
 the same way:
 

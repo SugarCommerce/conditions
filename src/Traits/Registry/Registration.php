@@ -49,6 +49,11 @@ trait Registration {
 	 * @type bool    $post_type     False when the caller keeps the rules itself (another
 	 *                              object's meta, an option, a table): no post type, no
 	 *                              meta box -- draw the builder with Conditions::editor().
+	 * @type bool    $unknown_fails Whether a rule fails, whatever its operator, when its
+	 *                              condition's value cannot be read (null). Off by default:
+	 *                              "is not 5" and "is none of" pass for nothing. On for a
+	 *                              set whose rules pay money, where a rule must never apply
+	 *                              on something it could not check.
 	 *                              }
 	 *
 	 * @return void
@@ -89,6 +94,7 @@ trait Registration {
 			// menu_order, and without the box nothing could set one.
 			'supports'      => [ 'title', 'page-attributes' ],
 			'post_type'     => true,
+			'unknown_fails' => false,
 		];
 
 		$args = wp_parse_args( $args, $defaults );

@@ -177,6 +177,72 @@ final class MatcherTest extends TestCase {
 	 * cleared, so "orders in 3 hours" followed by a plain number condition
 	 * read that condition in hours too.
 	 */
+	/**
+	 * A set can ask that a value nobody could read fails every operator.
+	 *
+	 * Left to the comparator, null "is not 5" and null "is none of" pass, which
+	 * is right for a check about a visitor and wrong for a rule that pays money:
+	 * an order that could not be read must not earn a bonus for not having a
+	 * coupon. The default is unchanged.
+	 */
+	public function test_a_set_can_fail_a_rule_whose_value_cannot_be_read(): void {
+		$conditions = [
+			'total'  => [
+				'type'          => 'number',
+				'compare_value' => static fn(): ?float => null,
+			],
+			'coupon' => [
+				'type'          => 'select',
+				'multiple'      => true,
+				'compare_value' => static fn(): ?array => null,
+			],
+		];
+		$groups     = [
+			[
+				'rules' => [
+					[
+						'condition' => 'total',
+						'operator'  => '!=',
+						'value'     => 5,
+					],
+				],
+			],
+			[
+				'rules' => [
+					[
+						'condition' => 'coupon',
+						'operator'  => 'none',
+						'value'     => [ 'save10' ],
+					],
+				],
+			],
+		];
+
+		Registry::reset();
+		Registry::register_set(
+			'lenient',
+			[
+				'post_type'  => false,
+				'conditions' => $conditions,
+			]
+		);
+		Registry::register_set(
+			'strict',
+			[
+				'post_type'     => false,
+				'unknown_fails' => true,
+				'conditions'    => $conditions,
+			]
+		);
+
+		$this->assertTrue( ( new Matcher( 'lenient', [] ) )->matches( [ $groups[0] ] ), 'The default changed: null "is not 5" passes.' );
+		$this->assertTrue( ( new Matcher( 'lenient', [] ) )->matches( [ $groups[1] ] ), 'The default changed: null "is none of" passes.' );
+		$this->assertFalse( ( new Matcher( 'strict', [] ) )->matches( [ $groups[0] ] ) );
+		$this->assertFalse( ( new Matcher( 'strict', [] ) )->matches( [ $groups[1] ] ) );
+
+		Registry::reset();
+	}
+
 	public function test_a_units_do_not_leak_between_rules(): void {
 		Registry::reset();
 
