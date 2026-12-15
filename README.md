@@ -148,7 +148,9 @@ type is always the set's.
 
 A rule nobody finished — no groups, or no rule in a group that could be
 judged — matches nothing. A missing argument is not a zero, and a lookup
-that failed is not a "no".
+that failed is not a "no". A rule naming a condition the set does not have
+— an add-on's, after the add-on is switched off — fails its group; it is
+never skipped.
 
 Rules kept somewhere else — a term, an option, your own table — are judged
 the same way:
@@ -168,10 +170,22 @@ add_action( 'admin_enqueue_scripts', fn() => Conditions::enqueue_editor( 'auto_d
 Conditions::editor( 'auto_discount', $saved_groups );                                          // inside your <form>
 
 $groups = Conditions::posted( 'auto_discount', $object_id );   // null without the set's nonce or capability
-if ( null !== $groups ) {
+if ( is_wp_error( $groups ) ) {
+	// Refuse the save and show $groups->get_error_message(): it names the group and condition.
+} elseif ( null !== $groups ) {
 	update_metadata( 'my_object', $object_id, '_conditions', wp_slash( $groups ) );   // unslashed: slash for meta
 }
 ```
+
+A save never drops a condition. An empty row ("Select condition...") is left
+out; anything else that cannot be kept — a condition the set does not
+offer, a comparison it does not have, a missing or unusable value — is a
+`WP_Error` (`conditions_invalid`, data `group`, `condition`, `reason`,
+`status` 400). Dropping it used to empty its group, and a rule with no
+conditions applies to everything. `Conditions::submitted()` gives the same
+form unsanitized, for a save path that runs
+`Admin\Sanitizer::sanitize_conditions()` itself and redraws what was typed
+when it refuses.
 
 ## Asking before everything is known
 

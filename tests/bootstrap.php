@@ -57,6 +57,7 @@ function wpc_reset(): void {
 	$GLOBALS['wpc_terms']      = [];
 	$GLOBALS['wpc_term_rows']  = [];
 	$GLOBALS['wpc_user_rows']  = [];
+	$GLOBALS['wpc_transients'] = [];
 }
 
 wpc_reset();
@@ -141,6 +142,22 @@ function get_locale() {
 
 function get_user_locale( $user = 0 ) {
 	return 'en_US';
+}
+
+function set_transient( $name, $value, $expiration = 0 ) {
+	$GLOBALS['wpc_transients'][ $name ] = $value;
+
+	return true;
+}
+
+function get_transient( $name ) {
+	return $GLOBALS['wpc_transients'][ $name ] ?? false;
+}
+
+function delete_transient( $name ) {
+	unset( $GLOBALS['wpc_transients'][ $name ] );
+
+	return true;
 }
 
 function get_current_user_id() {
@@ -700,6 +717,24 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		 */
 		public function get_error_data() {
 			return $this->data;
+		}
+
+		/**
+		 * The code.
+		 *
+		 * @return string
+		 */
+		public function get_error_code() {
+			return $this->code;
+		}
+
+		/**
+		 * The message.
+		 *
+		 * @return string
+		 */
+		public function get_error_message() {
+			return $this->message;
 		}
 	}
 }

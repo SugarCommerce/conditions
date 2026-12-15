@@ -15,6 +15,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Conditions\Admin;
 
+use WP_Error;
+
 /**
  * Handles sanitization of condition data.
  *
@@ -30,31 +32,48 @@ final class Sanitizer {
 	private static array $conditions = [];
 
 	/**
-	 * Sanitize conditions data.
+	 * Sanitize conditions data, or refuse it.
+	 *
+	 * A rule the editor never finished -- no condition chosen and no
+	 * comparison -- is left out, and so is a group of nothing but those.
+	 * Anything else that cannot be kept is refused, never dropped: a
+	 * condition that is not offered, a comparison it does not have, a value
+	 * that is missing or not a value. Dropping one used to shrink its group,
+	 * and a group shrunk to nothing left the rule with no conditions -- one
+	 * that then applied to every sale.
 	 *
 	 * @param array|mixed $conditions        Raw conditions data.
 	 * @param array       $condition_configs Optional condition configurations for type-aware sanitization.
+	 *                                       When given, a condition not among them is refused.
 	 *
-	 * @return array
+	 * @return array|WP_Error The groups, or why they cannot be saved (code `conditions_invalid`,
+	 *                        data: `status`, `group`, `condition`, `reason`).
 	 * @since 1.0.0
 	 */
-	public static function sanitize_conditions( mixed $conditions, array $condition_configs = [] ): array {
+	public static function sanitize_conditions( mixed $conditions, array $condition_configs = [] ): array|WP_Error {
 		if ( ! is_array( $conditions ) ) {
 			return [];
 		}
 
 		self::$conditions = $condition_configs;
 		$sanitized        = [];
+		$number           = 0;
 
 		foreach ( $conditions as $group_id => $group ) {
 			if ( ! is_array( $group ) ) {
 				continue;
 			}
 
+			++$number;
+
 			// PHP stores an all-digit key as an int, and under strict types
 			// that was a TypeError on save -- a white screen and nothing
 			// saved -- for any id the editor happened to build from digits.
-			$sanitized_group = self::sanitize_group( (string) $group_id, $group );
+			$sanitized_group = self::sanitize_group( (string) $group_id, $group, $number );
+
+			if ( $sanitized_group instanceof WP_Error ) {
+				return $sanitized_group;
+			}
 
 			if ( ! empty( $sanitized_group['rules'] ) ) {
 				$sanitized[] = $sanitized_group;
@@ -69,11 +88,12 @@ final class Sanitizer {
 	 *
 	 * @param string $group_id The group ID.
 	 * @param array  $group    The group data.
+	 * @param int    $number   The group's place, from one, for the refusal.
 	 *
-	 * @return array
+	 * @return array|WP_Error
 	 * @since 1.0.0
 	 */
-	private static function sanitize_group( string $group_id, array $group ): array {
+	private static function sanitize_group( string $group_id, array $group, int $number ): array|WP_Error {
 		$sanitized = [
 			'id'    => sanitize_key( $group_id ),
 			'match' => 'all', // AND logic within group
@@ -93,30 +113,22 @@ final class Sanitizer {
 				continue;
 			}
 
+			// A row nobody filled in: no condition, so the editor never
+			// enabled its comparison either. It was never a rule.
+			if ( self::is_blank( $rule ) ) {
+				continue;
+			}
+
 			$sanitized_rule = self::sanitize_rule( (string) $rule_id, $rule );
+			$refusal        = self::refusal( $rule, $sanitized_rule );
 
-			// A rule without a condition or an operator is not a rule yet.
-			if ( '' === $sanitized_rule['condition'] || '' === $sanitized_rule['operator'] ) {
-				continue;
+			if ( null !== $refusal ) {
+				return self::refuse( $number, $sanitized_rule['condition'], $refusal[0], $refusal[1] );
 			}
 
-			// Get condition config to check type
-			$config = self::$conditions[ $sanitized_rule['condition'] ] ?? [];
-			$type   = $config['type'] ?? 'text';
-
-			// Skip if value is empty (but allow 0/'0' and skip check for boolean
-			// type). The emptiness operators ask about the observed value and
-			// carry none of their own, so they are exempt -- they could never be
-			// saved otherwise.
-			if ( ! in_array( $sanitized_rule['operator'], [ 'empty', 'not_empty' ], true )
-				&& TypeSanitizer::is_empty( $sanitized_rule['value'], $type ) ) {
-				continue;
-			}
-
-			// Generate signature to detect duplicates
+			// The same rule twice in one group is one rule: the group keeps it.
 			$signature = self::get_rule_signature( $sanitized_rule );
 
-			// Skip if we've already seen this exact rule in this group
 			if ( in_array( $signature, $seen_signatures, true ) ) {
 				continue;
 			}
@@ -126,6 +138,118 @@ final class Sanitizer {
 		}
 
 		return $sanitized;
+	}
+
+	/**
+	 * Whether a posted rule is an empty row: no condition and no comparison.
+	 *
+	 * @param array $rule The rule as posted.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
+	private static function is_blank( array $rule ): bool {
+		$condition = $rule['condition'] ?? '';
+		$operator  = $rule['operator'] ?? '';
+
+		return ( '' === $condition || null === $condition ) && ( '' === $operator || null === $operator );
+	}
+
+	/**
+	 * Why a sanitized rule cannot be saved, or null when it can.
+	 *
+	 * @param array $raw  The rule as posted.
+	 * @param array $rule The rule sanitized.
+	 *
+	 * @return array{0: string, 1: string}|null The reason's code and its words.
+	 * @since 1.0.0
+	 */
+	private static function refusal( array $raw, array $rule ): ?array {
+		$condition = $rule['condition'];
+		$label     = self::label( $condition );
+
+		if ( '' === $condition ) {
+			return [ 'no_condition', __( 'A condition has a comparison but no condition chosen.', 'sugarcommerce' ) ];
+		}
+
+		if ( ! empty( self::$conditions ) && ! isset( self::$conditions[ $condition ] ) ) {
+			/* translators: %s: a condition's id. */
+			return [ 'unknown_condition', sprintf( __( 'There is no condition called "%s". It may belong to an add-on that is switched off.', 'sugarcommerce' ), $condition ) ];
+		}
+
+		if ( '' === $rule['operator'] ) {
+			$given = $raw['operator'] ?? '';
+
+			if ( '' === $given || null === $given ) {
+				/* translators: %s: a condition's name. */
+				return [ 'no_operator', sprintf( __( '"%s" has no comparison chosen.', 'sugarcommerce' ), $label ) ];
+			}
+
+			return [
+				'unknown_operator',
+				/* translators: 1: a condition's name, 2: the comparison given. */
+				sprintf( __( '"%1$s" cannot be compared with "%2$s".', 'sugarcommerce' ), $label, is_scalar( $given ) ? (string) $given : gettype( $given ) ),
+			];
+		}
+
+		// The emptiness operators ask about the observed value and carry
+		// none of their own; a boolean condition needs none either.
+		if ( in_array( $rule['operator'], [ 'empty', 'not_empty' ], true ) ) {
+			return null;
+		}
+
+		$type = self::$conditions[ $condition ]['type'] ?? 'text';
+
+		if ( ! TypeSanitizer::is_empty( $rule['value'], $type ) ) {
+			return null;
+		}
+
+		if ( 'regex' === $rule['operator'] ) {
+			/* translators: %s: a condition's name. */
+			return [ 'invalid_pattern', sprintf( __( '"%s" needs a regular expression that works, such as /^vip@/i.', 'sugarcommerce' ), $label ) ];
+		}
+
+		/* translators: %s: a condition's name. */
+		return [ 'invalid_value', sprintf( __( '"%s" needs a value it can compare.', 'sugarcommerce' ), $label ) ];
+	}
+
+	/**
+	 * The refusal of a save.
+	 *
+	 * @param int    $group     The group's place, from one.
+	 * @param string $condition The condition's id.
+	 * @param string $reason    The reason's code.
+	 * @param string $words     The reason in words.
+	 *
+	 * @return WP_Error
+	 * @since 1.0.0
+	 */
+	private static function refuse( int $group, string $condition, string $reason, string $words ): WP_Error {
+		return new WP_Error(
+			'conditions_invalid',
+			/* translators: 1: a group's number, 2: why one of its conditions cannot be saved. */
+			sprintf( __( 'The conditions were not saved. Group %1$d: %2$s', 'sugarcommerce' ), $group, $words ),
+			[
+				'status'    => 400,
+				'group'     => $group,
+				'condition' => $condition,
+				'reason'    => $reason,
+			]
+		);
+	}
+
+	/**
+	 * A condition's name, or its id when it has none.
+	 *
+	 * @param string $condition The condition's id.
+	 *
+	 * @return string
+	 * @since 1.0.0
+	 */
+	private static function label( string $condition ): string {
+		$label = self::$conditions[ $condition ]['label'] ?? '';
+
+		return is_string( $label ) && '' !== $label ? $label : $condition;
 	}
 
 	/**
@@ -226,7 +350,7 @@ final class Sanitizer {
 	 * collapses whitespace and removes %xx sequences -- so a lookbehind, a
 	 * named group or a literal `<script` came back as a different pattern
 	 * that quietly matched something else. A pattern that does not compile
-	 * is dropped rather than stored: it would fail closed at runtime anyway.
+	 * comes back empty, and the save is refused rather than storing it.
 	 *
 	 * @param mixed $value The pattern as submitted.
 	 *

@@ -15,6 +15,7 @@ use SugarCommerce\Conditions\Admin\Editor;
 use SugarCommerce\Conditions\Conditions;
 use SugarCommerce\Conditions\Registry;
 use SugarCommerce\Plugin\Assets as PackageAssets;
+use WP_Error;
 
 /**
  * Class KeptElsewhereTest
@@ -122,5 +123,38 @@ final class KeptElsewhereTest extends TestCase {
 		$GLOBALS['wpc_caps']       = [];
 
 		$this->assertNull( Conditions::posted( 'auto_discount' ) );
+	}
+
+	/**
+	 * A condition that cannot be saved comes back as a refusal naming it,
+	 * not as fewer groups; submitted() hands over what was typed.
+	 */
+	public function test_posted_refuses_what_cannot_be_saved(): void {
+		$_POST = wp_slash(
+			[
+				'conditions_nonce' => wp_create_nonce( Editor::nonce_action( 'auto_discount' ) ),
+				'_conditions'      => [
+					'g1' => [
+						'rules' => [
+							'r1' => [
+								'condition' => 'from_a_switched_off_add_on',
+								'operator'  => '==',
+								'value'     => "O'Brien",
+							],
+						],
+					],
+				],
+			]
+		);
+
+		$refused = Conditions::posted( 'auto_discount', 12 );
+
+		$this->assertInstanceOf( WP_Error::class, $refused );
+		$this->assertSame( 'from_a_switched_off_add_on', $refused->get_error_data()['condition'] );
+		$this->assertSame( 'unknown_condition', $refused->get_error_data()['reason'] );
+
+		$typed = Conditions::submitted( 'auto_discount', 12 );
+
+		$this->assertSame( "O'Brien", $typed['g1']['rules']['r1']['value'] );
 	}
 }

@@ -20,6 +20,7 @@ use SugarCommerce\Conditions\Admin\Editor;
 use SugarCommerce\Conditions\Models\MatchResult;
 use SugarCommerce\Conditions\Models\MatchResults;
 use SugarCommerce\Plugin\Build;
+use WP_Error;
 
 /**
  * Static entry point. Replaces the old global helpers -- register_conditions(),
@@ -306,10 +307,30 @@ final class Conditions {
 	}
 
 	/**
-	 * The groups the builder posted for a set, sanitized.
+	 * The groups the builder posted for a set, sanitized -- or why not.
 	 *
-	 * Null without the set's nonce or capability. Unslashed: pass
+	 * Null without the set's nonce or capability. A WP_Error, naming the
+	 * group and condition, when one cannot be saved as posted: an unknown
+	 * condition or comparison, or a missing value. Refuse the save then;
+	 * never store fewer conditions than the owner built. Unslashed: pass
 	 * wp_slash( $groups ) to a meta function that unslashes what it stores.
+	 *
+	 * @param string $set_id    The set.
+	 * @param int    $object_id The object being saved, for the capability check.
+	 *
+	 * @return array|WP_Error|null
+	 * @since 1.0.0
+	 */
+	public static function posted( string $set_id, int $object_id = 0 ): array|WP_Error|null {
+		return Editor::posted( $set_id, $object_id );
+	}
+
+	/**
+	 * The groups the builder posted for a set, unslashed but not sanitized.
+	 *
+	 * For a caller whose own save sanitizes them (with
+	 * Admin\Sanitizer::sanitize_conditions()) and draws them again as typed
+	 * when it refuses them. Null without the set's nonce or capability.
 	 *
 	 * @param string $set_id    The set.
 	 * @param int    $object_id The object being saved, for the capability check.
@@ -317,8 +338,8 @@ final class Conditions {
 	 * @return array|null
 	 * @since 1.0.0
 	 */
-	public static function posted( string $set_id, int $object_id = 0 ): ?array {
-		return Editor::posted( $set_id, $object_id );
+	public static function submitted( string $set_id, int $object_id = 0 ): ?array {
+		return Editor::submitted( $set_id, $object_id );
 	}
 
 	/** Providers *****************************************************************/

@@ -27,7 +27,7 @@ final class MetaBoxTest extends TestCase {
 		$GLOBALS['wpc_caps'] = [ 'manage_options' ];
 
 		Conditions::register( 'fraud_rule', [ 'conditions' => [ 'user_agent', 'utm_parameter' ] ] );
-		Conditions::register( 'sale_rule', [ 'conditions' => [ 'user_agent' ] ] );
+		Conditions::register( 'sale_rule', [ 'conditions' => [ 'user_agent', 'utm_parameter' ] ] );
 	}
 
 	protected function tearDown(): void {
@@ -112,5 +112,49 @@ final class MetaBoxTest extends TestCase {
 		$GLOBALS['wpc_caps'] = [];
 
 		$this->assertNull( $this->save() );
+	}
+
+	/**
+	 * A rule that cannot be saved as built leaves the stored rules alone,
+	 * and the owner is told why on the next screen -- once.
+	 *
+	 * Saving the rest used to drop the bad rule; with it the last in its
+	 * group, the rule kept no conditions and matched every request.
+	 */
+	public function test_a_refused_rule_keeps_what_was_stored(): void {
+		$stored = [ [ 'rules' => [ [ 'condition' => 'user_agent', 'operator' => '==', 'value' => 'curl' ] ] ] ];
+
+		$GLOBALS['wpc_post_meta'][7][ Registry::META_KEY ] = $stored;
+
+		$_POST = [
+			'conditions_nonce' => wp_create_nonce( Editor::nonce_action( 'fraud_rule' ) ),
+			'_conditions'      => [
+				'g1' => [
+					'rules' => [
+						'r1' => [
+							'condition' => 'user_agent',
+							'operator'  => 'sideways',
+							'value'     => 'x',
+						],
+					],
+				],
+			],
+		];
+
+		$set = Registry::get_meta_box_instance( 'fraud_rule' );
+		$set->save_meta( 7, new WP_Post( 7, 'Rule', 'fraud_rule' ) );
+
+		$this->assertSame( $stored, $GLOBALS['wpc_post_meta'][7][ Registry::META_KEY ] );
+
+		ob_start();
+		$set->refusal_notice();
+		$notice = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'cannot be compared with', $notice );
+		$this->assertStringContainsString( 'notice-error', $notice );
+
+		ob_start();
+		$set->refusal_notice();
+		$this->assertSame( '', ob_get_clean(), 'The notice showed twice.' );
 	}
 }

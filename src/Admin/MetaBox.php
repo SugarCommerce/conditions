@@ -16,6 +16,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\Conditions\Admin;
 
 use SugarCommerce\Conditions\Registry;
+use WP_Error;
 use WP_Post;
 
 /**
@@ -61,6 +62,7 @@ final class MetaBox {
 	public function register(): void {
 		add_action( 'add_meta_boxes', [ $this, 'add_meta_box' ] );
 		add_action( 'save_post', [ $this, 'save_meta' ], 10, 2 );
+		add_action( 'admin_notices', [ $this, 'refusal_notice' ] );
 
 		// Register the post meta
 		$this->register_meta();
@@ -141,6 +143,15 @@ final class MetaBox {
 			return;
 		}
 
+		// A condition that cannot be saved as built: keep what was stored and
+		// say why on the screen WordPress sends the owner back to. Saving the
+		// rest would quietly leave the rule wider than the owner built it.
+		if ( $conditions instanceof WP_Error ) {
+			set_transient( $this->notice_key(), $conditions->get_error_message(), MINUTE_IN_SECONDS * 5 );
+
+			return;
+		}
+
 		/**
 		 * Filter the conditions before saving.
 		 *
@@ -166,5 +177,32 @@ final class MetaBox {
 		 * @param string  $set_id     The condition set ID.
 		 */
 		do_action( "{$this->set_id}_conditions_saved", $post_id, $conditions, $post, $this->set_id );
+	}
+
+	/**
+	 * Tell the owner a save was refused, once, on the screen after it.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	public function refusal_notice(): void {
+		$message = get_transient( $this->notice_key() );
+
+		if ( ! is_string( $message ) || '' === $message ) {
+			return;
+		}
+
+		delete_transient( $this->notice_key() );
+		wp_admin_notice( esc_html( $message ), [ 'type' => 'error' ] );
+	}
+
+	/**
+	 * Where a refusal waits for the next screen: per set and per user.
+	 *
+	 * @return string
+	 * @since 1.0.0
+	 */
+	private function notice_key(): string {
+		return 'conditions_refused_' . md5( $this->set_id . '|' . get_current_user_id() );
 	}
 }

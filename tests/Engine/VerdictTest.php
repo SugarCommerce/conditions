@@ -137,4 +137,37 @@ final class VerdictTest extends TestCase {
 		$this->assertSame( [ 'in' => [], 'out' => [] ], $split[2] );
 		$this->assertSame( [ 'product', 'buyer_country' ], Groups::condition_ids( $groups ) );
 	}
+
+	/**
+	 * A stored condition the set no longer has -- an add-on's, after the
+	 * add-on was switched off -- fails its group: in matches(), and as a
+	 * "no" rather than "not yet" in verdict().
+	 *
+	 * It used to be skipped, so the group's other rules decided alone and
+	 * "product 5 and a booking type" matched every sale of product 5.
+	 */
+	public function test_a_condition_the_set_lacks_fails_its_group(): void {
+		$groups = [ [ 'rules' => [ $this->rule( 'product', 5 ), $this->rule( 'booking_type', 'class' ) ] ] ];
+
+		$this->assertFalse( Conditions::matches( 'verdict_test', $groups, [ 'product_id' => 5 ] ) );
+		$this->assertFalse( Conditions::verdict( 'verdict_test', $groups, [ 'product_id' => 5 ] ) );
+		$this->assertFalse( ( new Matcher( 'verdict_test', [ 'product_id' => 5 ] ) )->judge( $groups[0]['rules'] ) );
+
+		// Another group can still match on its own.
+		$groups[] = [ 'rules' => [ $this->rule( 'product', 5 ) ] ];
+
+		$this->assertTrue( Conditions::verdict( 'verdict_test', $groups, [ 'product_id' => 5 ] ) );
+	}
+
+	/**
+	 * A rule that is not whole fails its group, even beside a passing one.
+	 */
+	public function test_a_broken_rule_fails_its_group(): void {
+		foreach ( [ [ 'condition' => 'product' ], [ 'operator' => '==' ], [ 'condition' => [ 'product' ], 'operator' => '==' ], 'junk' ] as $broken ) {
+			$rules = [ $this->rule( 'product', 5 ), $broken ];
+
+			$this->assertFalse( Conditions::matches( 'verdict_test', [ [ 'rules' => $rules ] ], [ 'product_id' => 5 ] ) );
+			$this->assertFalse( Conditions::verdict( 'verdict_test', [ [ 'rules' => $rules ] ], [ 'product_id' => 5 ] ) );
+		}
+	}
 }

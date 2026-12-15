@@ -18,6 +18,7 @@ namespace SugarCommerce\Conditions\Admin;
 
 use SugarCommerce\Conditions\Conditions;
 use SugarCommerce\Conditions\Registry;
+use WP_Error;
 use WP_Post;
 
 /**
@@ -40,10 +41,13 @@ final class Editor {
 	}
 
 	/**
-	 * The groups the builder posted for a set, sanitized.
+	 * The groups the builder posted for a set, sanitized -- or why not.
 	 *
 	 * Null unless the form carries the set's nonce and the user holds the
-	 * set's capability -- so a form for one set cannot write another's.
+	 * set's capability -- so a form for one set cannot write another's. A
+	 * WP_Error when a condition cannot be saved as posted (see
+	 * Sanitizer::sanitize_conditions()): keep what was stored, and tell the
+	 * owner why.
 	 *
 	 * Unslashed, then sanitized per condition. Not slashed again: a caller
 	 * writing through update_post_meta() or another meta function that
@@ -53,10 +57,29 @@ final class Editor {
 	 * @param string $set_id    The set.
 	 * @param int    $object_id The object being saved, for the capability check.
 	 *
+	 * @return array|WP_Error|null
+	 * @since 1.0.0
+	 */
+	public static function posted( string $set_id, int $object_id = 0 ): array|WP_Error|null {
+		$raw = self::submitted( $set_id, $object_id );
+
+		return null === $raw ? null : Sanitizer::sanitize_conditions( $raw, Registry::get_conditions_raw( $set_id ) );
+	}
+
+	/**
+	 * The groups the builder posted for a set, unslashed and not yet sanitized.
+	 *
+	 * For a caller that sanitizes them itself, on its own save path, and
+	 * draws them again as typed when that save is refused. Null unless the
+	 * form carries the set's nonce and the user holds the set's capability.
+	 *
+	 * @param string $set_id    The set.
+	 * @param int    $object_id The object being saved, for the capability check.
+	 *
 	 * @return array|null
 	 * @since 1.0.0
 	 */
-	public static function posted( string $set_id, int $object_id = 0 ): ?array {
+	public static function submitted( string $set_id, int $object_id = 0 ): ?array {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a nonce is compared, not stored.
 		$nonce = isset( $_POST['conditions_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['conditions_nonce'] ) ) : '';
 
@@ -76,10 +99,10 @@ final class Editor {
 		// like /^buyer\@example\.com$/ comes back with its backslashes doubled
 		// and gains another pair on every re-save, until the pattern no longer
 		// matches anything. Values with an apostrophe have the same problem.
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitizer::sanitize_conditions() handles this, per-condition.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the caller sanitizes: Sanitizer::sanitize_conditions(), per condition.
 		$raw = isset( $_POST['_conditions'] ) ? wp_unslash( $_POST['_conditions'] ) : [];
 
-		return Sanitizer::sanitize_conditions( $raw, Registry::get_conditions_raw( $set_id ) );
+		return is_array( $raw ) ? $raw : [];
 	}
 
 	/**

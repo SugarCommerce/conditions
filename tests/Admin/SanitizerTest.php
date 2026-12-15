@@ -4,7 +4,9 @@
  *
  * Everything an admin builds in the rule editor passes through here on its
  * way to post meta, and a sanitizer that drops, rewrites or crashes on a
- * legitimate rule is a rule that silently never fires.
+ * legitimate rule is a rule that silently never fires -- or, when the rule
+ * dropped was the last in its group, one that fires on everything. What
+ * cannot be kept is refused, never dropped.
  *
  * @package SugarCommerce\Conditions
  */
@@ -16,6 +18,7 @@ namespace SugarCommerce\Conditions\Tests\Admin;
 use SugarCommerce\Conditions\Admin\Sanitizer;
 use SugarCommerce\Conditions\Admin\TypeSanitizer;
 use PHPUnit\Framework\TestCase;
+use WP_Error;
 
 /**
  * Class SanitizerTest
@@ -32,6 +35,7 @@ final class SanitizerTest extends TestCase {
 			'email'      => [ 'type' => 'text' ],
 			'total'      => [
 				'type' => 'number',
+				'label' => 'Order total',
 				'min' => 0,
 			],
 			'orderTotal' => [ 'type' => 'number' ],
@@ -61,7 +65,25 @@ final class SanitizerTest extends TestCase {
 	private function save( array $rules ): array {
 		$saved = Sanitizer::sanitize_conditions( [ 'g1' => [ 'rules' => $rules ] ], $this->configs() );
 
+		$this->assertIsArray( $saved, $saved instanceof WP_Error ? $saved->get_error_message() : 'Refused.' );
+
 		return $saved[0]['rules'] ?? [];
+	}
+
+	/**
+	 * Sanitize one rule that has to be refused, and say why it was.
+	 *
+	 * @param array $rule The rule.
+	 *
+	 * @return string The refusal's reason code.
+	 */
+	private function refused( array $rule ): string {
+		$saved = Sanitizer::sanitize_conditions( [ 'g1' => [ 'rules' => [ 'r1' => $rule ] ] ], $this->configs() );
+
+		$this->assertInstanceOf( WP_Error::class, $saved, 'The rule was saved, or dropped, instead of refused.' );
+		$this->assertSame( 'conditions_invalid', $saved->get_error_code() );
+
+		return (string) $saved->get_error_data()['reason'];
 	}
 
 	/**
@@ -92,22 +114,23 @@ final class SanitizerTest extends TestCase {
 	}
 
 	/**
-	 * An operator that is not a string is refused, not fatal.
+	 * An operator that is not a string, or not one there is, is refused, not
+	 * fatal and not dropped.
 	 */
-	public function test_a_malformed_operator_drops_the_rule(): void {
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'email',
-				'operator' => [ '==' ],
-				'value' => 'x',
-			],
+	public function test_a_malformed_operator_is_refused(): void {
+		$this->assertSame( 'unknown_operator', $this->refused( [
+			'condition' => 'email',
+			'operator' => [ '==' ],
+			'value' => 'x',
 		] ) );
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'email',
-				'operator' => 'sideways',
-				'value' => 'x',
-			],
+		$this->assertSame( 'unknown_operator', $this->refused( [
+			'condition' => 'email',
+			'operator' => 'sideways',
+			'value' => 'x',
+		] ) );
+		$this->assertSame( 'no_operator', $this->refused( [
+			'condition' => 'email',
+			'value' => 'x',
 		] ) );
 	}
 
@@ -137,22 +160,18 @@ final class SanitizerTest extends TestCase {
 	}
 
 	/**
-	 * A regular expression that does not compile is not stored.
+	 * A regular expression that does not compile is refused, not stored.
 	 */
-	public function test_a_malformed_regex_is_dropped(): void {
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'email',
-				'operator' => 'regex',
-				'value' => '/unterminated',
-			],
+	public function test_a_malformed_regex_is_refused(): void {
+		$this->assertSame( 'invalid_pattern', $this->refused( [
+			'condition' => 'email',
+			'operator' => 'regex',
+			'value' => '/unterminated',
 		] ) );
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'email',
-				'operator' => 'regex',
-				'value' => 'no delimiters',
-			],
+		$this->assertSame( 'invalid_pattern', $this->refused( [
+			'condition' => 'email',
+			'operator' => 'regex',
+			'value' => 'no delimiters',
 		] ) );
 	}
 
@@ -190,25 +209,21 @@ final class SanitizerTest extends TestCase {
 	}
 
 	/**
-	 * A number that is not a number is no rule.
+	 * A number that is not a number is refused.
 	 *
 	 * It used to become the minimum, or nought, so "total > abc" was saved
 	 * and evaluated as "total > 0".
 	 */
-	public function test_a_non_numeric_number_drops_the_rule(): void {
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'total',
-				'operator' => '>',
-				'value' => 'abc',
-			],
+	public function test_a_non_numeric_number_is_refused(): void {
+		$this->assertSame( 'invalid_value', $this->refused( [
+			'condition' => 'total',
+			'operator' => '>',
+			'value' => 'abc',
 		] ) );
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'total',
-				'operator' => '>',
-				'value' => '1,000',
-			],
+		$this->assertSame( 'invalid_value', $this->refused( [
+			'condition' => 'total',
+			'operator' => '>',
+			'value' => '1,000',
 		] ) );
 
 		$saved = $this->save( [
@@ -301,15 +316,13 @@ final class SanitizerTest extends TestCase {
 	}
 
 	/**
-	 * A value that is not text where text is expected is dropped, not "Array".
+	 * A value that is not text where text is expected is refused, not "Array".
 	 */
-	public function test_an_array_where_text_is_expected_is_dropped(): void {
-		$this->assertSame( [], $this->save( [
-			'r1' => [
-				'condition' => 'note',
-				'operator' => '==',
-				'value' => [ 'a', 'b' ],
-			],
+	public function test_an_array_where_text_is_expected_is_refused(): void {
+		$this->assertSame( 'invalid_value', $this->refused( [
+			'condition' => 'note',
+			'operator' => '==',
+			'value' => [ 'a', 'b' ],
 		] ) );
 		$this->assertSame( '', TypeSanitizer::text( [ 'a' ] ) );
 	}
@@ -356,5 +369,120 @@ final class SanitizerTest extends TestCase {
 			TypeSanitizer::ip( [ '203.0.113.9', '203.0.113.0/24', '*.*.*.*', 'nonsense', '2001:db8::/32', '10.0.0.0/40', '203.0.113.*', [ 'x' ] ] )
 		);
 		$this->assertSame( '', TypeSanitizer::ip( 'evil.*' ) );
+	}
+
+	/**
+	 * The regression: a group whose only rule could not be kept used to be
+	 * dropped whole, the rule saved with no conditions, and a rule with no
+	 * conditions applies to every sale. Now the save is refused, naming the
+	 * group and the condition.
+	 */
+	public function test_a_group_is_never_emptied(): void {
+		$saved = Sanitizer::sanitize_conditions(
+			[
+				'g1' => [
+					'rules' => [
+						'r1' => [
+							'condition' => 'email',
+							'operator' => '==',
+							'value' => 'a@b.c',
+						],
+					],
+				],
+				'g2' => [
+					'rules' => [
+						'r1' => [
+							'condition' => 'total',
+							'operator' => 'roughly',
+							'value' => '5',
+						],
+					],
+				],
+			],
+			$this->configs()
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $saved );
+		$this->assertSame( 2, $saved->get_error_data()['group'] );
+		$this->assertSame( 'total', $saved->get_error_data()['condition'] );
+		$this->assertSame( 400, $saved->get_error_data()['status'] );
+		$this->assertStringContainsString( 'Group 2', $saved->get_error_message() );
+		$this->assertStringContainsString( '"Order total" cannot be compared with "roughly"', $saved->get_error_message() );
+	}
+
+	/**
+	 * A condition the set does not offer -- one from an add-on that is
+	 * switched off -- is refused, by its id.
+	 */
+	public function test_an_unknown_condition_is_refused(): void {
+		$this->assertSame( 'unknown_condition', $this->refused( [
+			'condition' => 'booking_type',
+			'operator' => '==',
+			'value' => 'x',
+		] ) );
+
+		// A comparison with no condition is not an empty row.
+		$this->assertSame( 'no_condition', $this->refused( [
+			'condition' => '',
+			'operator' => '==',
+			'value' => 'x',
+		] ) );
+	}
+
+	/**
+	 * A rule with nothing to compare is refused.
+	 */
+	public function test_a_missing_value_is_refused(): void {
+		$this->assertSame( 'invalid_value', $this->refused( [
+			'condition' => 'email',
+			'operator' => '==',
+			'value' => '',
+		] ) );
+		$this->assertSame( 'invalid_value', $this->refused( [
+			'condition' => 'size',
+			'operator' => '>',
+			'value' => [ 'number' => '', 'unit' => 'GB' ],
+		] ) );
+	}
+
+	/**
+	 * A row nobody filled in is no rule and no refusal: the editor posts one
+	 * for every "+ Add Condition" left at "Select condition...". A group of
+	 * nothing else is left out, and the other rows are kept.
+	 */
+	public function test_an_empty_row_is_left_out(): void {
+		$saved = Sanitizer::sanitize_conditions(
+			[
+				'g1' => [
+					'rules' => [
+						'r1' => [ 'condition' => '' ],
+						'r2' => [
+							'condition' => 'email',
+							'operator' => '==',
+							'value' => 'a@b.c',
+						],
+					],
+				],
+				'g2' => [ 'rules' => [ 'r1' => [ 'condition' => '', 'value' => '' ] ] ],
+			],
+			$this->configs()
+		);
+
+		$this->assertIsArray( $saved );
+		$this->assertCount( 1, $saved );
+		$this->assertCount( 1, $saved[0]['rules'] );
+	}
+
+	/**
+	 * The same rule twice in a group is kept once: the group is not emptied.
+	 */
+	public function test_a_duplicate_rule_is_kept_once(): void {
+		$rule = [
+			'condition' => 'email',
+			'operator' => '==',
+			'value' => 'a@b.c',
+		];
+
+		$this->assertCount( 1, $this->save( [ 'r1' => $rule, 'r2' => $rule ] ) );
 	}
 }

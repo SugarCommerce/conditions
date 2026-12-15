@@ -180,7 +180,7 @@ final class Matcher {
 		$unknown = false;
 
 		foreach ( $rules as $rule ) {
-			$result = is_array( $rule ) ? $this->check_rule( $rule ) : null;
+			$result = is_array( $rule ) ? $this->check_rule( $rule ) : false;
 
 			if ( false === $result ) {
 				return false;
@@ -266,10 +266,10 @@ final class Matcher {
 		$evaluated = 0;
 
 		foreach ( $rules as $rule ) {
-			$result = $this->check_rule( $rule );
+			$result = is_array( $rule ) ? $this->check_rule( $rule ) : false;
 
-			// null = couldn't evaluate (missing args), skip
-			// false = evaluated and failed
+			// null = an argument it needs is missing, skip
+			// false = evaluated and failed, or a condition the set lacks
 			// true = evaluated and passed
 			if ( $result === false ) {
 				return false;
@@ -294,7 +294,8 @@ final class Matcher {
 	 *
 	 * @param array $rule The rule configuration.
 	 *
-	 * @return bool|null True if passed, false if failed, null if skipped.
+	 * @return bool|null True if passed, false if failed -- or not a rule this set
+	 *                   can judge -- and null if an argument it needs is missing.
 	 * @since 1.0.0
 	 */
 	private function check_rule( array $rule ): ?bool {
@@ -302,15 +303,20 @@ final class Matcher {
 		$operator     = $rule['operator'] ?? '';
 		$user_value   = $rule['value'] ?? null;
 
-		if ( empty( $condition_id ) || empty( $operator ) ) {
-			return null;
+		// A rule that is not whole, or names a condition this set does not
+		// have -- an add-on's, after the add-on was switched off -- fails.
+		// It used to be skipped like a rule waiting on an argument, so the
+		// rest of its group decided alone: "Country is RU and Booking type is
+		// X" became "Country is RU" the day the bookings add-on went away.
+		if ( ! is_string( $condition_id ) || ! is_string( $operator ) || '' === $condition_id || '' === $operator ) {
+			return false;
 		}
 
 		// Get condition configuration
 		$condition = Registry::get_condition( $this->set_id, $condition_id );
 
 		if ( ! $condition ) {
-			return null;
+			return false;
 		}
 
 		// Check required args
