@@ -166,7 +166,8 @@ export function search( fetcher, source, term, nonce ) {
 
 /**
  * Label the values a saved rule holds: the select's options replaced by the
- * route's, every one chosen, in the order the route gives.
+ * route's, every one chosen, in the order the route gives. A value it has
+ * no label for follows, shown as it is.
  *
  * Nothing changes when there is nothing to label or the request fails: the
  * values stay, shown as they are, and are saved as they were.
@@ -196,8 +197,17 @@ export async function label( fetcher, select, source, nonce, refreshed ) {
 		return false;
 	}
 
+	const labelled = Array.isArray( items ) ? items : [];
+	const known = labelled.map( ( item ) => String( item.value ) );
+
+	// A value the route says nothing about -- a product since deleted --
+	// stays as it is: saving the rule again must not save it without one.
+	const unknown = ids
+		.filter( ( id ) => ! known.includes( id ) )
+		.map( ( id ) => ( { value: id, label: id } ) );
+
 	select.replaceChildren(
-		...( Array.isArray( items ) ? items : [] ).map(
+		...[ ...labelled, ...unknown ].map(
 			( item ) => new window.Option( item.label, item.value, true, true )
 		)
 	);

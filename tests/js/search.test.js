@@ -291,6 +291,33 @@ describe( "labelling a saved rule's values", () => {
 		expect( refreshed ).toHaveBeenCalledWith( element );
 	} );
 
+	test( 'a value the route has no label for stays, as it is', async () => {
+		const element = post();
+		const fetcher = vi.fn( () =>
+			Promise.resolve( [ { value: 9, label: 'Shop' } ] )
+		);
+
+		await label(
+			fetcher,
+			element,
+			sourceOf( element, REST ),
+			'',
+			() => {}
+		);
+
+		// Dropped, saving the rule again would save it without the value.
+		expect(
+			[ ...element.options ].map( ( o ) => [
+				o.value,
+				o.text,
+				o.selected,
+			] )
+		).toEqual( [
+			[ '9', 'Shop', true ],
+			[ '4', '4', true ],
+		] );
+	} );
+
 	test( 'a single select is labelled too', async () => {
 		const element = custom();
 		const fetcher = vi.fn( () =>
