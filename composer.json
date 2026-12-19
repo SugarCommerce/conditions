@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/conditions",
-  "description": "Rules a shop owner builds in the WordPress admin -- \"logged-in customers in the UK, on a weekend\" -- and one call that says whether they match.",
+  "description": "Rules a site owner builds in the WordPress admin, and one call to check them.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/conditions",
