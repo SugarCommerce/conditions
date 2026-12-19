@@ -3,7 +3,7 @@
   "description": "Rules a site owner builds in the WordPress admin, and one call to check them.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/conditions",
+  "homepage": "https://github.com/SugarCommerce/conditions",
   "authors": [
     {
       "name": "David Sherlock",
@@ -61,8 +61,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/sugarcommerce/conditions/issues",
-    "source": "https://github.com/sugarcommerce/conditions"
+    "issues": "https://github.com/SugarCommerce/conditions/issues",
+    "source": "https://github.com/SugarCommerce/conditions"
   },
   "keywords": [
     "wordpress",
