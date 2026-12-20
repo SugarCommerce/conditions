@@ -214,6 +214,59 @@ final class CoreTest extends TestCase {
 	}
 
 	/**
+	 * A search may answer `value => label`, as its comment always said: the
+	 * key is the value, and the answer is a list, so it reaches the picker
+	 * as a JSON array. A plain list of strings is each its own value.
+	 */
+	public function test_a_search_answering_value_to_label_keeps_its_values(): void {
+		Conditions::register(
+			'fee_rule',
+			[
+				'conditions' => [
+					'product' => [
+						'type' => 'ajax',
+						'ajax' => static fn(): array => [
+							7  => 'Seven',
+							12 => 'Twelve',
+						],
+					],
+					'email'   => [
+						'type' => 'ajax',
+						'ajax' => static fn(): array => [ 'a@b.c', 'd@e.f' ],
+					],
+				],
+			]
+		);
+
+		$this->assertSame(
+			[
+				[
+					'value' => 7,
+					'label' => 'Seven',
+				],
+				[
+					'value' => 12,
+					'label' => 'Twelve',
+				],
+			],
+			Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'product' ] ) )
+		);
+		$this->assertSame(
+			[
+				[
+					'value' => 'a@b.c',
+					'label' => 'a@b.c',
+				],
+				[
+					'value' => 'd@e.f',
+					'label' => 'd@e.f',
+				],
+			],
+			Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'email' ] ) )
+		);
+	}
+
+	/**
 	 * A number over a scope picks its scope through the same search: the
 	 * route answers it as it answers an ajax picker. Any other type is
 	 * still refused.

@@ -104,21 +104,27 @@ final class Ajax {
 				return [];
 			}
 
-			// Normalize results to ensure value/label format
-			return array_map( function ( $item ) {
-				if ( is_array( $item ) && isset( $item['value'] ) ) {
-					return [
+			// Each as value and label, in a list, so it reaches the picker as
+			// a JSON array. A `value => label` answer keeps its keys as the
+			// values; a plain list of strings is each its own value. Keys
+			// used to be dropped and kept at once: `[ 7 => 'Seven' ]` came
+			// out as an object whose one choice had the value "Seven".
+			$is_list = array_is_list( $results );
+			$options = [];
+
+			foreach ( $results as $key => $item ) {
+				$options[] = is_array( $item ) && isset( $item['value'] )
+					? [
 						'value' => $item['value'],
 						'label' => $item['label'] ?? $item['value'],
+					]
+					: [
+						'value' => $is_list ? $item : $key,
+						'label' => (string) $item,
 					];
-				}
+			}
 
-				// Handle simple value => label arrays
-				return [
-					'value' => $item,
-					'label' => (string) $item,
-				];
-			}, $results );
+			return $options;
 
 		} catch ( Throwable $e ) {
 			// Throwable, so a TypeError in the callback is an error response
