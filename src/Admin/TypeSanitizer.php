@@ -54,6 +54,7 @@ final class TypeSanitizer {
 		return match ( $type ) {
 			'number' => self::number( $value, $config ),
 			'number_unit' => self::number_unit( $value, $config ),
+			'scoped_number' => self::scoped_number( $value, $config ),
 			'text_unit' => self::text_unit( $value, $config ),
 			'date' => self::date( $value ),
 			'time' => self::time( $value ),
@@ -168,6 +169,52 @@ final class TypeSanitizer {
 
 		return [
 			'number' => $number,
+			'unit'   => $unit,
+		];
+	}
+
+	/**
+	 * Sanitize a number over a scope: which items it measures (picks such
+	 * as `product_cat:12`, each a clean string, once), the number, and a
+	 * unit from the allow-list when the condition has units.
+	 *
+	 * @param mixed $value  The value to sanitize (expected array with 'scope', 'number' and 'unit').
+	 * @param array $config The condition configuration with optional units array.
+	 *
+	 * @return array{scope: string[], number: float|int|string, unit: string} The sanitized value.
+	 * @since 1.0.0
+	 */
+	public static function scoped_number( mixed $value, array $config = [] ): array {
+		if ( ! is_array( $value ) ) {
+			return [
+				'scope'  => [],
+				'number' => '',
+				'unit'   => '',
+			];
+		}
+
+		$scope = [];
+
+		foreach ( (array) ( $value['scope'] ?? [] ) as $pick ) {
+			$pick = is_scalar( $pick ) ? self::text( (string) $pick ) : '';
+
+			if ( '' !== $pick && ! in_array( $pick, $scope, true ) ) {
+				$scope[] = $pick;
+			}
+		}
+
+		$unit          = self::text( $value['unit'] ?? '' );
+		$allowed_units = self::unit_values( $config );
+
+		if ( [] === $allowed_units ) {
+			$unit = '';
+		} elseif ( ! in_array( $unit, $allowed_units, true ) ) {
+			$unit = $allowed_units[0];
+		}
+
+		return [
+			'scope'  => $scope,
+			'number' => self::number( $value['number'] ?? '', $config ),
 			'unit'   => $unit,
 		];
 	}
@@ -461,6 +508,13 @@ final class TypeSanitizer {
 		// Empty array is empty (covers email, tags, ip, multi-select)
 		if ( is_array( $value ) && empty( $value ) ) {
 			return true;
+		}
+
+		// A number over a scope needs both: a scope and a number.
+		if ( is_array( $value ) && array_key_exists( 'scope', $value ) ) {
+			$number = $value['number'] ?? null;
+
+			return [] === (array) $value['scope'] || '' === $number || null === $number;
 		}
 
 		// Handle number_unit type - check if number part is empty

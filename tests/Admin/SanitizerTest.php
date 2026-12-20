@@ -48,6 +48,10 @@ final class SanitizerTest extends TestCase {
 				'units' => [ [ 'value' => 'MB' ], [ 'value' => 'GB' ] ],
 			],
 			'note'       => [ 'type' => 'text' ],
+			'inScope'    => [
+				'type' => 'scoped_number',
+				'units' => [ [ 'value' => 'kg' ], [ 'value' => 'lb' ] ],
+			],
 			'radius'     => [
 				'type' => 'number',
 				'operators' => [ 'within' => 'Within' ],
@@ -358,6 +362,79 @@ final class SanitizerTest extends TestCase {
 
 		$config['type'] = 'number_unit';
 		$this->assertSame( 'campaign', TypeSanitizer::sanitize( [ 'number' => 3, 'unit' => 'campaign' ], $config )['unit'] );
+	}
+
+	/**
+	 * A number over a scope keeps the scope as a clean list of picks, the
+	 * number, and a unit from the allow-list (none when there are no units).
+	 */
+	public function test_a_number_over_a_scope_is_cleaned(): void {
+		$config = [
+			'type'  => 'scoped_number',
+			'step'  => 0.01,
+			'units' => [ [ 'value' => 'kg' ], [ 'value' => 'lb' ] ],
+		];
+
+		$this->assertSame(
+			[
+				'scope'  => [ 'product_cat:12', 'class:3' ],
+				'number' => 2.5,
+				'unit'   => 'lb',
+			],
+			TypeSanitizer::sanitize(
+				[
+					'scope'  => [ ' product_cat:12 ', 'class:3', '', 'product_cat:12', [ 'x' ], '<b>class:3</b>' ],
+					'number' => '2.5',
+					'unit'   => 'lb',
+				],
+				$config
+			)
+		);
+		$this->assertSame( 'kg', TypeSanitizer::sanitize( [ 'scope' => [ 'a' ], 'number' => 1, 'unit' => 'stone' ], $config )['unit'] );
+		$this->assertSame( [], TypeSanitizer::sanitize( 'nonsense', $config )['scope'] );
+		$this->assertSame( '', TypeSanitizer::sanitize( [ 'scope' => [ 'a' ], 'number' => 1 ], [ 'type' => 'scoped_number' ] )['unit'] );
+	}
+
+	/**
+	 * A number over a scope with no scope, or no number, is not a rule yet:
+	 * the save is refused, as for any value it cannot compare. Two that
+	 * differ only in scope are two rules, not one twice.
+	 */
+	public function test_a_number_over_a_scope_needs_both_halves(): void {
+		foreach ( [ [ [], 3 ], [ [ 'class:1' ], '' ] ] as [ $scope, $number ] ) {
+			$this->assertSame(
+				'invalid_value',
+				$this->refused(
+					[
+						'condition' => 'inScope',
+						'operator'  => '>=',
+						'value'     => [ 'scope' => $scope, 'number' => $number, 'unit' => 'kg' ],
+					]
+				)
+			);
+		}
+
+		$saved = $this->save(
+			[
+				'r1' => [
+					'condition' => 'inScope',
+					'operator'  => '>=',
+					'value'     => [ 'scope' => [ 'class:1' ], 'number' => 3, 'unit' => 'kg' ],
+				],
+				'r2' => [
+					'condition' => 'inScope',
+					'operator'  => '>=',
+					'value'     => [ 'scope' => [ 'class:2' ], 'number' => 3, 'unit' => 'kg' ],
+				],
+				'r3' => [
+					'condition' => 'inScope',
+					'operator'  => '>=',
+					'value'     => [ 'scope' => [ 'class:2' ], 'number' => 3, 'unit' => 'kg' ],
+				],
+			]
+		);
+
+		$this->assertCount( 2, $saved, 'The same scope twice is one rule; another scope is another.' );
 	}
 
 	/**

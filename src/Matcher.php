@@ -340,6 +340,14 @@ final class Matcher {
 			$user_value      = $user_value['number'] ?? null;
 		}
 
+		// A number over part of the cart: which part travels as `_scope`.
+		if ( 'scoped_number' === $type && is_array( $user_value ) ) {
+			$args['_scope']  = $user_value['scope'] ?? [];
+			$args['_unit']   = $user_value['unit'] ?? null;
+			$args['_number'] = $user_value['number'] ?? null;
+			$user_value      = $user_value['number'] ?? null;
+		}
+
 		if ( 'text_unit' === $type && is_array( $user_value ) ) {
 			$args['_unit'] = $user_value['unit'] ?? null;
 			$args['_text'] = $user_value['text'] ?? null;

@@ -288,6 +288,14 @@ final class Sanitizer {
 		// text_unit value fell through to the sorted-array case, where
 		// { text: days, unit: hours } and { text: hours, unit: days } collide
 		// and the second rule was dropped as a duplicate.
+		// A number over a scope: the scope is part of the rule, in any order.
+		if ( is_array( $value ) && isset( $value['scope'] ) && is_array( $value['scope'] ) ) {
+			$scope = array_map( 'strval', $value['scope'] );
+			sort( $scope );
+
+			return ( $value['number'] ?? '' ) . ':' . ( $value['unit'] ?? '' ) . ':' . implode( ',', $scope );
+		}
+
 		if ( is_array( $value ) && isset( $value['number'] ) ) {
 			return $value['number'] . ':' . ( $value['unit'] ?? '' );
 		}

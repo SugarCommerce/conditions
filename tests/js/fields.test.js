@@ -174,6 +174,66 @@ describe( 'two-part fields', () => {
 		).toBeNull();
 	} );
 
+	test( 'a number over a scope: the picks, the number, the unit', () => {
+		const wrapper = draw(
+			{
+				type: 'scoped_number',
+				units,
+				min: 0,
+				placeholder: 'Which items',
+			},
+			{ scope: [ 'product_cat:12', 'class:3' ], number: 3, unit: 'kg' }
+		);
+		const scope = wrapper.querySelector(
+			'.number-with-scope .scope-select'
+		);
+		const number = wrapper.querySelector(
+			'.number-with-scope .number-input'
+		);
+		const unit = wrapper.querySelector( '.number-with-scope .unit-select' );
+
+		expect( [
+			scope.name,
+			scope.multiple,
+			scope.dataset.type,
+			scope.dataset.setId,
+			scope.dataset.conditionId,
+			scope.dataset.placeholder,
+		] ).toEqual( [
+			`${ NAME }[scope][]`,
+			true,
+			'ajax',
+			'discount_rule',
+			'c',
+			'Which items',
+		] );
+		expect(
+			scope.classList.contains( 'conditions-custom-ajax-select' )
+		).toBe( true );
+		expect( [ ...scope.selectedOptions ].map( ( o ) => o.value ) ).toEqual(
+			[ 'product_cat:12', 'class:3' ]
+		);
+		expect( [ number.name, number.value, number.min ] ).toEqual( [
+			`${ NAME }[number]`,
+			'3',
+			'0',
+		] );
+		expect( [ unit.name, unit.value ] ).toEqual( [
+			`${ NAME }[unit]`,
+			'kg',
+		] );
+	} );
+
+	test( 'a number over a scope without units has no unit select', () => {
+		const wrapper = draw(
+			{ type: 'scoped_number' },
+			{ scope: [ 'type:simple' ], number: 2 }
+		);
+
+		expect( wrapper.querySelector( '.unit-select' ) ).toBeNull();
+		expect( wrapper.querySelector( '.number-input' ).value ).toBe( '2' );
+	} );
+
 	test( 'text and its unit', () => {
 		const wrapper = draw(
 			{ type: 'text_unit', units, placeholder: 'Name' },

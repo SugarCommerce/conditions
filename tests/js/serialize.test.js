@@ -58,6 +58,18 @@ test.each( [
 		{ text: 'Alex', unit: 'g' },
 	],
 	[
+		'number over a scope',
+		{ type: 'scoped_number', units },
+		{ scope: [ 'class:3', 'product_cat:12' ], number: 3, unit: 'kg' },
+		{ scope: [ 'class:3', 'product_cat:12' ], number: '3', unit: 'kg' },
+	],
+	[
+		'number over a scope, no units',
+		{ type: 'scoped_number' },
+		{ scope: [ 'type:simple' ], number: 2 },
+		{ scope: [ 'type:simple' ], number: '2', unit: null },
+	],
+	[
 		'number and no units',
 		{ type: 'number_unit' },
 		{ number: 3 },

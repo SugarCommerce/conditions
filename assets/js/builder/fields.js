@@ -3,8 +3,9 @@
  *
  * The names are what the form posts and what the save reads back:
  * `_conditions[group][rules][rule][value]`, with `[]` for several values and
- * `[number]` / `[text]` and `[unit]` for the two-part fields. Every value is
- * escaped by `html`.
+ * `[number]` / `[text]` and `[unit]` for the two-part fields, and `[scope][]`
+ * besides for a number over part of the cart. Every value is escaped by
+ * `html`.
  */
 
 import { __ } from '@wordpress/i18n';
@@ -124,6 +125,40 @@ function numberWithUnit( name, condition, value ) {
 		condition,
 		isPair ? value.unit : ''
 	) }</select></div>`;
+}
+
+/**
+ * A number over a scope: `{ scope, number, unit }`. The scope is what the
+ * number measures -- which items, say -- picked through the condition's own
+ * search, so it can offer categories, classes and products in one list.
+ * The unit select is there only when the condition has units.
+ *
+ * @param {string} name        The field name.
+ * @param {Object} condition   The condition.
+ * @param {string} conditionId The condition's id.
+ * @param {*}      value       The saved value.
+ * @param {Object} context     `{ i18n, setId }`.
+ * @return {Object} The fields.
+ */
+function numberOverScope( name, condition, conditionId, value, context ) {
+	const saved = value && typeof value === 'object' ? value : {};
+
+	return html`<div class="number-with-scope"><select class="value-select scope-select conditions-custom-ajax-select multiple" name="${ name }[scope][]" multiple data-type="ajax" data-set-id="${
+		context.setId
+	}" data-condition-id="${ conditionId }" data-placeholder="${
+		condition.placeholder || context.i18n.selectValue
+	}">${ savedOptions(
+		asList( saved.scope )
+	) }</select><input type="number" class="number-input" name="${ name }[number]" value="${
+		saved.number
+	}"${ bounds( condition ) }>${
+		( condition.units || [] ).length
+			? html`<select class="unit-select" name="${ name }[unit]">${ unitOptions(
+					condition,
+					saved.unit
+				) }</select>`
+			: ''
+	}</div>`;
 }
 
 /**
@@ -323,6 +358,11 @@ export function valueField( context, conditionId, groupId, ruleId, value ) {
 
 		case 'number_unit':
 			return String( numberWithUnit( name, condition, value ) );
+
+		case 'scoped_number':
+			return String(
+				numberOverScope( name, condition, conditionId, value, context )
+			);
 
 		case 'text_unit':
 			return String( textWithUnit( name, condition, value ) );

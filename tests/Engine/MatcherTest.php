@@ -243,6 +243,57 @@ final class MatcherTest extends TestCase {
 		Registry::reset();
 	}
 
+	public function test_a_number_over_a_scope_reaches_its_helper(): void {
+		Registry::reset();
+
+		$seen = [];
+
+		Registry::register_set( 'scope_test', [
+			'conditions' => [
+				'scoped' => [
+					'type'          => 'scoped_number',
+					'units'         => [ [ 'value' => 'kg' ] ],
+					'compare_value' => static function ( array $args, mixed $user_value ) use ( &$seen ): float {
+						$seen = [ $args['_scope'] ?? null, $args['_unit'] ?? null, $args['_number'] ?? null, $user_value ];
+
+						return 4.0;
+					},
+				],
+				'plain'  => [
+					'type'          => 'number',
+					'compare_value' => static function ( array $args ) use ( &$seen ): int {
+						$seen[] = $args['_scope'] ?? 'none';
+
+						return 1;
+					},
+				],
+			],
+		] );
+
+		$rule = static fn( string $operator, float $number ): array => [
+			'rules' => [
+				[
+					'condition' => 'scoped',
+					'operator' => $operator,
+					'value' => [
+						'scope' => [ 'class:2' ],
+						'number' => $number,
+						'unit' => 'kg',
+					],
+				],
+			],
+		];
+
+		$this->assertTrue( ( new Matcher( 'scope_test', [] ) )->matches( [ $rule( '>=', 3 ) ] ) );
+		$this->assertSame( [ [ 'class:2' ], 'kg', 3.0, 3.0 ], $seen );
+		$this->assertFalse( ( new Matcher( 'scope_test', [] ) )->matches( [ $rule( '>', 4 ) ] ) );
+
+		( new Matcher( 'scope_test', [] ) )->matches( [ [ 'rules' => [ [ 'condition' => 'plain', 'operator' => '>=', 'value' => 1 ] ] ] ] );
+		$this->assertSame( 'none', end( $seen ), 'A scope leaked into the next rule.' );
+
+		Registry::reset();
+	}
+
 	public function test_a_units_do_not_leak_between_rules(): void {
 		Registry::reset();
 

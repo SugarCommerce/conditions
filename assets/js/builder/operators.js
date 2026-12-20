@@ -15,6 +15,7 @@ export function listFor( type, multiple ) {
 	switch ( type ) {
 		case 'number':
 		case 'number_unit':
+		case 'scoped_number':
 			return 'number';
 
 		case 'text_unit':

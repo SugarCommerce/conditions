@@ -289,7 +289,7 @@ final class Operators {
 	 */
 	public static function for_type( string $type, bool $multiple = false ): array {
 		return match ( $type ) {
-			'number', 'number_unit' => self::numeric(),
+			'number', 'number_unit', 'scoped_number' => self::numeric(),
 			'text_unit' => self::text(),
 			'boolean' => self::boolean(),
 			'date' => self::date(),

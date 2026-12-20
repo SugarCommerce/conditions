@@ -272,6 +272,42 @@
 }
 
 /**
+ * Number over a Scope
+ *
+ * The picks a number measures, then the number and its unit (when the
+ * condition has units). Used for conditions like "Weight of the items in
+ * [Bulky] >= [20] [kg]".
+ */
+.number-with-scope {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.number-with-scope .select2-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 8px;
+}
+
+.number-with-scope .number-input {
+    flex: 0 0 6rem;
+    min-width: 80px;
+}
+
+.number-with-scope .number-input:not(:last-child) {
+    border-radius: 4px 0 0 4px;
+    border-right: none;
+}
+
+.number-with-scope .unit-select {
+    flex-shrink: 0;
+    width: auto;
+    border-radius: 0 4px 4px 0;
+    background: #f6f7f7;
+}
+
+/**
  * Text with Unit
  *
  * Text input combined with a unit selector dropdown.

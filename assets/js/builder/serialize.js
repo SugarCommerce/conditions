@@ -29,10 +29,21 @@ export function selectValue( select ) {
  * The value a row holds.
  *
  * @param {Element} row The `.condition-row`.
- * @return {*} `{ number, unit }`, `{ text, unit }`, a list, a string, or null.
+ * @return {*} `{ scope, number, unit }`, `{ number, unit }`, `{ text, unit }`,
+ *              a list, a string, or null.
  */
 export function rowValue( row ) {
 	const wrapper = row.querySelector( '.value-field-wrapper' );
+
+	const scoped = wrapper.querySelector( '.number-with-scope' );
+
+	if ( scoped ) {
+		return {
+			scope: selectValue( scoped.querySelector( '.scope-select' ) ),
+			number: scoped.querySelector( '.number-input' ).value,
+			unit: selectValue( scoped.querySelector( '.unit-select' ) ),
+		};
+	}
 
 	const numberUnit = wrapper.querySelector( '.number-with-unit' );
 

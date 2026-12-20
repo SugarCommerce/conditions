@@ -33,6 +33,7 @@ describe( 'listFor', () => {
 	test.each( [
 		[ 'number', false, 'number' ],
 		[ 'number_unit', false, 'number' ],
+		[ 'scoped_number', false, 'number' ],
 		[ 'text_unit', false, 'text' ],
 		[ 'boolean', false, 'boolean' ],
 		[ 'date', false, 'date' ],

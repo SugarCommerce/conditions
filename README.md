@@ -114,7 +114,9 @@ The types are `text`, `number`, `number_unit`, `text_unit`, `boolean`,
 `post` (with `post_type`), `term` (with `taxonomy`), `user` (with `role`)
 and `ajax` (with an `ajax => fn( $search, $ids )` callback). `multiple`,
 `options`, `units`, `operators`, `placeholder`, `description`, `min`, `max`,
-`step`, `sanitize` and `compare_as` refine them.
+`step`, `sanitize` and `compare_as` refine them. `scoped_number` is a number
+over part of something -- "weight of the items in [Bulky]" -- picked through
+its `ajax` callback; the picks reach `compare_value` as `$args['_scope']`.
 
 Or a class, for comparison logic of its own:
 
