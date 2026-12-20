@@ -162,8 +162,10 @@ trait Registration {
 
 		// Class-based. Checked before it is built: constructing any class a
 		// caller named, to find out afterwards it was not a condition, ran
-		// that class's constructor for nothing.
-		if ( class_exists( $condition_id ) ) {
+		// that class's constructor for nothing. Only an id that came without
+		// a configuration names a class: class names ignore case, so a
+		// configured `wc_shipping_zone` read as WooCommerce's WC_Shipping_Zone.
+		if ( [] === $args && class_exists( $condition_id ) ) {
 			if ( ! is_subclass_of( $condition_id, Condition::class ) ) {
 				throw new InvalidArgumentException(
 					sprintf( 'Class "%s" must extend %s.', esc_html( $condition_id ), Condition::class )

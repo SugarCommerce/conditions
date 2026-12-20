@@ -213,6 +213,31 @@ final class ConditionsTest extends TestCase {
 	}
 
 	/**
+	 * A condition given with its configuration is that configuration, even
+	 * when its id spells a class PHP has loaded: class names ignore case, so
+	 * `wc_shipping_zone` is WooCommerce's WC_Shipping_Zone to class_exists(),
+	 * and the set refused it as "a class that is not a Condition".
+	 */
+	public function test_a_configuration_named_like_a_class_is_a_configuration(): void {
+		Conditions::register( 'shipping_rule', [
+			'conditions' => [
+				'arrayobject' => [
+					'type' => 'number',
+					'arg'  => 'weight',
+				],
+			],
+		] );
+
+		Conditions::add( 'shipping_rule', 'Exception', [ 'type' => 'text' ] );
+
+		$conditions = Registry::get_conditions_raw( 'shipping_rule' );
+
+		$this->assertSame( [ 'arrayobject', 'Exception' ], array_keys( $conditions ) );
+		$this->assertSame( 'number', $conditions['arrayobject']['type'] );
+		$this->assertArrayNotHasKey( 'instance', $conditions['arrayobject'] );
+	}
+
+	/**
 	 * Mistakes are loud at registration rather than silent at checkout.
 	 */
 	public function test_an_unknown_built_in_is_refused(): void {
