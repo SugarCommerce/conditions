@@ -278,7 +278,7 @@ final class CoreTest extends TestCase {
 				'conditions' => [
 					'weight_of'  => [
 						'type' => 'scoped_number',
-						'ajax' => static fn( string $search, ?array $ids = null ): array => [ [ 'value' => 'class:3', 'label' => 'Shipping class: Bulky' ] ],
+						'ajax' => static fn( string $search, ?array $ids = null ): array => [ [ 'value' => 'class:3', 'label' => 'Shipping Class: Bulky' ] ],
 					],
 					'plain_text' => [
 						'type' => 'text',
@@ -289,7 +289,7 @@ final class CoreTest extends TestCase {
 		);
 
 		$this->assertSame(
-			[ [ 'value' => 'class:3', 'label' => 'Shipping class: Bulky' ] ],
+			[ [ 'value' => 'class:3', 'label' => 'Shipping Class: Bulky' ] ],
 			Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'weight_of', 'include' => 'class:3' ] ) )
 		);
 		$this->assertSame( 'invalid_ajax_type', Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'plain_text' ] ) )->get_error_code() );

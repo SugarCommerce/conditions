@@ -171,7 +171,7 @@ final class Registry {
 	 * A condition's name where it is read outside the editor's grouped
 	 * list -- a rule's summary, a test's verdicts: its label, with its group
 	 * when another condition in the set has the same label ("Shipping
-	 * address: Country" beside "Billing address: Country"). A condition no
+	 * Address: Country" beside "Billing Address: Country"). A condition no
 	 * longer registered is its id.
 	 *
 	 * @param string $set_id       The condition set ID.
@@ -200,7 +200,7 @@ final class Registry {
 			return $label;
 		}
 
-		/* translators: 1: a group of conditions, such as "Shipping address", 2: a condition in it, such as "Country". */
+		/* translators: 1: a group of conditions, such as "Shipping Address", 2: a condition in it, such as "Country". */
 		return sprintf( __( '%1$s: %2$s', 'sugarcommerce' ), $group, $label );
 	}
 

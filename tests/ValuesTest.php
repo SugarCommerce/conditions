@@ -71,7 +71,7 @@ final class ValuesTest extends TestCase {
 						'ajax'  => static fn(): array => [
 							[
 								'value' => 'class:3',
-								'label' => 'Shipping class: Bulky',
+								'label' => 'Shipping Class: Bulky',
 							],
 						],
 					],

@@ -35,7 +35,7 @@ final class SanitizerTest extends TestCase {
 			'email'      => [ 'type' => 'text' ],
 			'total'      => [
 				'type' => 'number',
-				'label' => 'Order total',
+				'label' => 'Order Total',
 				'min' => 0,
 			],
 			'orderTotal' => [ 'type' => 'number' ],
@@ -484,7 +484,7 @@ final class SanitizerTest extends TestCase {
 		$this->assertSame( 'total', $saved->get_error_data()['condition'] );
 		$this->assertSame( 400, $saved->get_error_data()['status'] );
 		$this->assertStringContainsString( 'Group 2', $saved->get_error_message() );
-		$this->assertStringContainsString( '"Order total" cannot be compared with "roughly"', $saved->get_error_message() );
+		$this->assertStringContainsString( '"Order Total" cannot be compared with "roughly"', $saved->get_error_message() );
 	}
 
 	/**

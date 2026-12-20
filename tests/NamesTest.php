@@ -36,8 +36,8 @@ final class NamesTest extends TestCase {
 			'fee_rule',
 			[
 				'conditions' => [
-					'shipping_country' => $address( 'Shipping address' ),
-					'billing_country'  => $address( 'Billing address' ),
+					'shipping_country' => $address( 'Shipping Address' ),
+					'billing_country'  => $address( 'Billing Address' ),
 					'total'            => [
 						'label' => 'Total',
 						'group' => 'Cart',
@@ -49,8 +49,8 @@ final class NamesTest extends TestCase {
 	}
 
 	public function test_a_label_two_groups_share_carries_its_group(): void {
-		$this->assertSame( 'Shipping address: Country', Registry::name( 'fee_rule', 'shipping_country' ) );
-		$this->assertSame( 'Billing address: Country', Registry::name( 'fee_rule', 'billing_country' ) );
+		$this->assertSame( 'Shipping Address: Country', Registry::name( 'fee_rule', 'shipping_country' ) );
+		$this->assertSame( 'Billing Address: Country', Registry::name( 'fee_rule', 'billing_country' ) );
 	}
 
 	public function test_a_label_of_its_own_is_the_label(): void {

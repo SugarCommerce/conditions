@@ -115,8 +115,12 @@ The types are `text`, `number`, `number_unit`, `text_unit`, `boolean`,
 and `ajax` (with an `ajax => fn( $search, $ids )` callback). `multiple`,
 `options`, `units`, `operators`, `placeholder`, `description`, `min`, `max`,
 `step`, `sanitize` and `compare_as` refine them. `scoped_number` is a number
-over part of something -- "weight of the items in [Bulky]" -- picked through
+over part of something -- "Weight of the Items in [Bulky]" -- picked through
 its `ajax` callback; the picks reach `compare_value` as `$args['_scope']`.
+
+Labels, groups and choices are in Title Case, as the built-in ones are, with
+small words such as "in", "of" and "per" lower case: "Orders in Period",
+"Shipping Address". Descriptions and placeholders are sentences.
 
 Or a class, for comparison logic of its own:
 
