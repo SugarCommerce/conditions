@@ -36,10 +36,28 @@ final class Terms {
 	 * @since 1.0.0
 	 */
 	public static function search( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$taxonomy = $request->get_param( 'taxonomy' );
-		$search   = $request->get_param( 'search' );
-		$include  = $request->get_param( 'include' );
+		$include = $request->get_param( 'include' );
+		$found   = self::find(
+			(string) $request->get_param( 'taxonomy' ),
+			(string) $request->get_param( 'search' ),
+			empty( $include ) ? null : wp_parse_list( $include )
+		);
 
+		return $found instanceof WP_Error ? $found : new WP_REST_Response( $found, 200 );
+	}
+
+	/**
+	 * Terms of a taxonomy the pickers may search: those matching a search,
+	 * the ones asked for by id, or the first few.
+	 *
+	 * @param string          $taxonomy The taxonomy.
+	 * @param string          $search   What to look for.
+	 * @param array|null      $wanted  Ids to look up instead.
+	 *
+	 * @return array<int, array{value: string, label: string}>|WP_Error
+	 * @since 1.0.0
+	 */
+	public static function find( string $taxonomy, string $search = '', ?array $wanted = null ): array|WP_Error {
 		// Validate taxonomy is allowed
 		if ( ! Registry::is_taxonomy_allowed( $taxonomy ) ) {
 			return new WP_Error(
@@ -70,9 +88,9 @@ final class Terms {
 		// Search mode
 		if ( ! empty( $search ) ) {
 			$args['search'] = $search;
-		} elseif ( ! empty( $include ) ) {
+		} elseif ( ! empty( $wanted ) ) {
 			// Lookup mode: resolve specific IDs back to labels.
-			$args['include'] = wp_parse_id_list( $include );
+			$args['include'] = wp_parse_id_list( $wanted );
 			$args['number']  = 0; // No limit when looking up specific IDs
 			$args['orderby'] = 'include';
 		} else {
@@ -98,7 +116,7 @@ final class Terms {
 			];
 		}
 
-		return new WP_REST_Response( $results, 200 );
+		return $results;
 	}
 
 	/**

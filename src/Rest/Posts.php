@@ -37,10 +37,28 @@ final class Posts {
 	 * @since 1.0.0
 	 */
 	public static function search( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$post_type = $request->get_param( 'post_type' );
-		$search    = $request->get_param( 'search' );
-		$include   = $request->get_param( 'include' );
+		$include = $request->get_param( 'include' );
+		$found   = self::find(
+			(string) $request->get_param( 'post_type' ),
+			(string) $request->get_param( 'search' ),
+			empty( $include ) ? null : wp_parse_list( $include )
+		);
 
+		return $found instanceof WP_Error ? $found : new WP_REST_Response( $found, 200 );
+	}
+
+	/**
+	 * Published posts of a type the pickers may search: those matching a
+	 * search, the ones asked for by id, or the newest few.
+	 *
+	 * @param string     $post_type The post type.
+	 * @param string     $search    What to look for.
+	 * @param array|null $wanted   Ids to look up instead.
+	 *
+	 * @return array<int, array{value: string, label: string}>|WP_Error
+	 * @since 1.0.0
+	 */
+	public static function find( string $post_type, string $search = '', ?array $wanted = null ): array|WP_Error {
 		// Validate post type is allowed
 		if ( ! Registry::is_post_type_allowed( $post_type ) ) {
 			return new WP_Error(
@@ -62,9 +80,9 @@ final class Posts {
 		// Search mode
 		if ( ! empty( $search ) ) {
 			$args['s'] = $search;
-		} elseif ( ! empty( $include ) ) {
+		} elseif ( ! empty( $wanted ) ) {
 			// Lookup mode: resolve specific IDs back to labels.
-			$args['post__in']       = wp_parse_id_list( $include );
+			$args['post__in']       = wp_parse_id_list( $wanted );
 			$args['posts_per_page'] = count( $args['post__in'] );
 			$args['orderby']        = 'post__in';
 		} else {
@@ -84,6 +102,6 @@ final class Posts {
 			];
 		}
 
-		return new WP_REST_Response( $results, 200 );
+		return $results;
 	}
 }

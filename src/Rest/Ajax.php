@@ -36,13 +36,32 @@ final class Ajax {
 	 * @since 1.0.0
 	 */
 	public static function handle( WP_REST_Request $request ) {
-		$set_id       = $request->get_param( 'set_id' );
-		$condition_id = $request->get_param( 'condition_id' );
-		// A string even when none was sent: the picker opens with an empty
-		// search, and a callback typed `string $search` met a null before.
-		$search       = (string) $request->get_param( 'search' );
-		$include      = $request->get_param( 'include' );
+		$include = $request->get_param( 'include' );
 
+		return self::find(
+			(string) $request->get_param( 'set_id' ),
+			(string) $request->get_param( 'condition_id' ),
+			// A string even when none was sent: the picker opens with an
+			// empty search, and a callback typed `string $search` met a null
+			// before.
+			(string) $request->get_param( 'search' ),
+			empty( $include ) ? null : wp_parse_list( $include )
+		);
+	}
+
+	/**
+	 * What a condition's own search finds: an ajax picker's choices, or the
+	 * picks of a number over a scope, as value and label.
+	 *
+	 * @param string     $set_id       The condition set.
+	 * @param string     $condition_id The condition.
+	 * @param string     $search       What to look for.
+	 * @param array|null $ids          Values to look up instead.
+	 *
+	 * @return array<int, array{value: mixed, label: mixed}>|WP_Error
+	 * @since 1.0.0
+	 */
+	public static function find( string $set_id, string $condition_id, string $search = '', ?array $ids = null ): array|WP_Error {
 		// Get the condition configuration
 		$conditions = Registry::get_conditions_raw( $set_id );
 
@@ -74,12 +93,6 @@ final class Ajax {
 				__( 'Invalid AJAX callback.', 'sugarcommerce' ),
 				[ 'status' => 500 ]
 			);
-		}
-
-		// Parse include IDs if provided
-		$ids = null;
-		if ( ! empty( $include ) ) {
-			$ids = wp_parse_list( $include );
 		}
 
 		// Call the callback
