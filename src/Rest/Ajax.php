@@ -56,8 +56,9 @@ final class Ajax {
 
 		$condition = $conditions[ $condition_id ];
 
-		// Ensure it's an ajax type with a callback
-		if ( ( $condition['type'] ?? '' ) !== 'ajax' || ! isset( $condition['ajax'] ) ) {
+		// Ensure it searches: an ajax picker, or the picks of a number over
+		// a scope, with a callback.
+		if ( ! in_array( $condition['type'] ?? '', [ 'ajax', 'scoped_number' ], true ) || ! isset( $condition['ajax'] ) ) {
 			return new WP_Error(
 				'invalid_ajax_type',
 				__( 'Condition is not an AJAX type.', 'sugarcommerce' ),

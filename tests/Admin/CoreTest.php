@@ -212,4 +212,33 @@ final class CoreTest extends TestCase {
 		$this->assertSame( $opened, $label );
 		$this->assertSame( [ [ '', null ], [ '', [ 'a@b.c' ] ] ], $asked );
 	}
+
+	/**
+	 * A number over a scope picks its scope through the same search: the
+	 * route answers it as it answers an ajax picker. Any other type is
+	 * still refused.
+	 */
+	public function test_a_number_over_a_scope_searches_its_picks(): void {
+		Conditions::register(
+			'fee_rule',
+			[
+				'conditions' => [
+					'weight_of'  => [
+						'type' => 'scoped_number',
+						'ajax' => static fn( string $search, ?array $ids = null ): array => [ [ 'value' => 'class:3', 'label' => 'Shipping class: Bulky' ] ],
+					],
+					'plain_text' => [
+						'type' => 'text',
+						'ajax' => static fn(): array => [],
+					],
+				],
+			]
+		);
+
+		$this->assertSame(
+			[ [ 'value' => 'class:3', 'label' => 'Shipping class: Bulky' ] ],
+			Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'weight_of', 'include' => 'class:3' ] ) )
+		);
+		$this->assertSame( 'invalid_ajax_type', Ajax::handle( new WP_REST_Request( [ 'set_id' => 'fee_rule', 'condition_id' => 'plain_text' ] ) )->get_error_code() );
+	}
 }
