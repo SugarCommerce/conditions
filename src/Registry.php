@@ -168,6 +168,43 @@ final class Registry {
 	}
 
 	/**
+	 * A condition's name where it is read outside the editor's grouped
+	 * list -- a rule's summary, a test's verdicts: its label, with its group
+	 * when another condition in the set has the same label ("Shipping
+	 * address: Country" beside "Billing address: Country"). A condition no
+	 * longer registered is its id.
+	 *
+	 * @param string $set_id       The condition set ID.
+	 * @param string $condition_id The condition ID.
+	 *
+	 * @return string
+	 * @since 1.0.0
+	 */
+	public static function name( string $set_id, string $condition_id ): string {
+		$config = self::get_condition( $set_id, $condition_id );
+
+		if ( null === $config ) {
+			return $condition_id;
+		}
+
+		$label = (string) ( $config['label'] ?? $condition_id );
+		$group = (string) ( $config['group'] ?? '' );
+
+		if ( '' === $group ) {
+			return $label;
+		}
+
+		$labels = array_map( static fn( array $other ): string => (string) ( $other['label'] ?? '' ), self::get_conditions_raw( $set_id ) );
+
+		if ( count( array_keys( $labels, $label, true ) ) < 2 ) {
+			return $label;
+		}
+
+		/* translators: 1: a group of conditions, such as "Shipping address", 2: a condition in it, such as "Country". */
+		return sprintf( __( '%1$s: %2$s', 'sugarcommerce' ), $group, $label );
+	}
+
+	/**
 	 * Get all conditions for a set.
 	 *
 	 * @param string $set_id The condition set ID.
